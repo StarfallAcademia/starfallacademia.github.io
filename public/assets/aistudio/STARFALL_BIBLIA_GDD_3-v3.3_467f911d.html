@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starfall Magic Academy — Biblia Maestra de Diseño, Narrativa y Producción (GDD v3.3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e1c;
+    --panel: #19172e;
+    --panel2: #221f3d;
+    --gold: #e5b85c;
+    --purple: #9d7bf2;
+    --emerald: #2ea673;
+    --cyan: #5ce1e6;
+    --text: #eceaf6;
+    --muted: #a6a1c2;
+    --border: rgba(229, 184, 92, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, #1f1a3d 0%, var(--bg) 60%);
+    color: var(--text); line-height: 1.55;
+  }
+  h1, h2, h3, .ala-title, .phone .logo { font-family: 'Cinzel Decorative', serif; letter-spacing: 0.6px; }
+  header {
+    padding: 28px 24px 18px; text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 14, 28, 0.9);
+  }
+  header h1 { margin: 0; color: var(--gold); font-size: 28px; }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 14px 16px; background: #141226; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+  }
+  nav button {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 15px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13.5px;
+    transition: all 0.15s ease;
+  }
+  nav button:hover { border-color: var(--gold); }
+  nav button.active { background: var(--gold); color: #161326; border-color: var(--gold); }
+  main { max-width: 1200px; margin: 24px auto; padding: 0 18px 70px; }
+  section { display: none; }
+  section.active { display: block; }
+  h2 { color: var(--gold); border-left: 4px solid var(--gold); padding-left: 12px; margin-top: 30px; }
+  h3 { color: #f6dca0; margin-bottom: 6px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card img { width: 100%; height: 220px; object-fit: contain; background: #121024; border-radius: 12px; padding: 8px; }
+  .room-hero { width: 100%; height: 185px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); background: #121024; }
+  .room-fog {
+    width: 100%; height: 185px; border-radius: 12px; border: 1px dashed rgba(157,123,242,0.45);
+    background: radial-gradient(circle at center, rgba(58,48,96,0.55) 0%, rgba(16,14,30,0.92) 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: var(--muted); font-size: 13px; text-align: center; padding: 12px;
+  }
+  .pet-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    background: var(--panel2); border: 1px solid rgba(229,184,92,0.22); border-radius: 12px; margin-top: auto;
+  }
+  .pet-row img { width: 64px; height: 64px; min-width: 64px; object-fit: cover; border-radius: 10px; padding: 0; background: #0d0c18; border: 1px solid var(--border); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+  .filter-btn {
+    font-family: 'Quicksand', sans-serif; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13px;
+  }
+  .filter-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--panel2); color: var(--gold); border: 1px solid var(--border); align-self: flex-start;
+  }
+  .badge.green { background: rgba(46,166,115,0.2); color: #6ee7b7; border-color: var(--emerald); }
+  .badge.purple { background: rgba(157,123,242,0.2); color: #d8b4fe; border-color: var(--purple); }
+  .badge.cyan { background: rgba(92,225,230,0.16); color: #99f6e4; border-color: var(--cyan); }
+  .chain-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin-top: 10px;
+  }
+  .item-tile {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 8px; text-align: center; font-size: 12px;
+  }
+  .item-tile img { width: 72px; height: 72px; object-fit: contain; display: block; margin: 0 auto 6px; }
+  .item-tile .lvl { color: var(--gold); font-weight: 700; }
+  .item-tile .id { color: var(--muted); font-size: 11px; font-family: monospace; }
+  .mockup-wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .phone {
+    width: 310px; height: 555px; border-radius: 28px; border: 3px solid var(--gold);
+    overflow: hidden; position: relative; background: #0b0a16; flex-shrink: 0;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  }
+  .phone img.bg { width: 100%; height: 100%; object-fit: cover; }
+  .phone .overlay-top { position: absolute; top: 18px; left: 16px; right: 16px; text-align: center; }
+  .phone .pill {
+    display: inline-block; background: rgba(15,14,28,0.86); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px; color: var(--gold); font-weight: 700; font-size: 12px;
+  }
+  .phone .logo {
+    margin-top: 14px; font-size: 25px; font-weight: 800; color: #fce79c;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.85); line-height: 1.1;
+  }
+  .phone .overlay-bottom { position: absolute; bottom: 20px; left: 18px; right: 18px; text-align: center; }
+  .phone .bar {
+    height: 14px; background: rgba(18,17,34,0.92); border-radius: 999px;
+    border: 1px solid var(--border); overflow: hidden; margin-bottom: 10px;
+  }
+  .phone .bar-fill { width: 68%; height: 100%; background: linear-gradient(90deg, #2ea673, #74e0b1); }
+  .phone .tip { font-size: 12px; color: #fff; text-shadow: 0 2px 6px #000; }
+  .hub-char {
+    position: absolute; bottom: 86px; left: 50%; transform: translateX(-50%);
+    height: 350px; object-fit: contain; pointer-events: none;
+  }
+  .hub-btns { position: absolute; bottom: 16px; left: 12px; right: 12px; display: flex; gap: 8px; }
+  .hub-btn {
+    flex: 1; padding: 10px 6px; border-radius: 12px; text-align: center; font-size: 11px; font-weight: 700;
+    border: 1px solid var(--gold); background: rgba(25,23,46,0.94); color: #fff;
+  }
+  .hub-btn.play { background: var(--emerald); }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--panel); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: left; font-size: 14px; vertical-align: top; }
+  th { background: var(--panel2); color: var(--gold); }
+  .quote { color: #d8d3f2; font-style: italic; font-size: 13.5px; }
+  .callout {
+    background: linear-gradient(135deg, rgba(157,123,242,0.14), rgba(229,184,92,0.10));
+    border: 1px solid var(--gold); border-radius: 16px; padding: 18px 20px; margin: 16px 0;
+  }
+  .checklist li { margin-bottom: 8px; }
+  pre {
+    background: #100e20; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; white-space: pre-wrap; font-size: 13px; color: #dbeafe; margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ Starfall Magic Academy — Biblia Maestra de Diseño y Producción (GDD v3.3)</h1>
+  <p>v3.3 · actualizada el 16-12-2026 · Fuente de verdad de <strong>historia, personajes, estancias, criaturas, Insignias y arte</strong>. Economía, progresión, tutoriales e interfaz: <code>Assets/Docs/ARCHITECTURE_AND_RULES.md</code> (manda sobre esta Biblia en esos temas).</p>
+</header>
+
+<nav>
+  <button class="active" onclick="tab('vision', this)">1. Visión y Estrategia</button>
+  <button onclick="tab('pantallas', this)">2. Pantallas, FTUE y UI AAA</button>
+  <button onclick="tab('personajes', this)">3. Elenco Completo (11)</button>
+  <button onclick="tab('historia', this)">4. Saga, 39 Pistas y Caps. 1–5</button>
+  <button onclick="tab('alas', this)">5. Alas y Estancias (39)</button>
+  <button onclick="tab('catalogo', this)">6. Catálogo, Consumibles y Misiones</button>
+  <button onclick="tab('produccion', this)">7. Manual Cap. 2+ y Producción</button>
+</nav>
+
+<main>
+  <!-- 1. VISIÓN Y ESTRATEGIA -->
+  <section id="vision" class="active">
+    <h2>Visión del Proyecto y Estándar Comercial (TripleK Studio)</h2>
+    <div class="callout">
+      <span class="badge green">Posicionamiento Comercial · GDD v3.3 Actualizado</span>
+      <h3 style="margin-top:8px">Una saga digna de novela de fantasía con la adicción de los grandes Merge-2</h3>
+      <p><strong>Academia de Magia de Starfall</strong> combina la estética envolvente <em>Cozy Dark Academia</em> (azul medianoche, púrpura real, oro antiguo, verde esmeralda y madera noble, evitando siempre tonos rojos agresivos en interfaz y vestuario) con los estándares más altos de retención, economía y <em>game feel</em> de referentes líderes como <em>Merge Mansion</em> y <em>Travel Town</em>.</p>
+      <p><strong>Propósito de esta Biblia:</strong> Este documento es la <em>fuente única de verdad (Single Source of Truth)</em> del juego. Cualquier desarrollador, artista o agente de IA (Antigravity, Claude Code, Cursor) debe consultarlo antes de programar o crear arte para garantizar continuidad narrativa, coherencia visual y escalabilidad modular sin rehacer sistemas base.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge purple">Pilar 1 · Narrativa Serializada</span>
+        <h3>El Misterio de La Fractura Estelar</h3>
+        <p>Construida con estructura de novela por capítulos y 5 grandes Actos (Alas): cada estancia restaurada revela fragmentos del pasado de Starfall, profundiza en las relaciones entre <strong>{prota}</strong>, <strong>Onyx</strong>, <strong>Mortimer</strong>, <strong>Lyra</strong> y <strong>Cedric</strong>, y desvela quién rompió desde dentro el Sello del Observatorio.</p>
+      </div>
+      <div class="card">
+        <span class="badge green">Pilar 2 · Progresión Evolutiva</span>
+        <h3>De Onboarding Ágil a Reto Profundo</h3>
+        <p><strong>Capítulo 1 (8 tareas):</strong> diseñado como enganche rápido para enseñar mecánicas, guiar el primer Cofre del Custodio (culminando en la fusión de <code>Gema_4 + Gema_4 → Gema_5</code>), celebrar subidas de nivel y descubrir el Santuario de Leoneluz (que se despierta más adelante, entre el final del Cap. 3 y la mitad del Cap. 4).<br>
+        <strong>Capítulos 2 a 33 (14 y 15 tareas · desde el Cap. 4, de 20 a 28 tareas):</strong> la complejidad escala de forma progresiva con tope equilibrado de 28 tareas en capítulos avanzados, exigiendo piezas de nivel alto (Nv. 6–8), sub-generadores temporales y múltiples generadores activos.</p>
+      </div>
+      <div class="card">
+        <span class="badge cyan">Pilar 3 · Economía Dual de Polvo Lunar</span>
+        <h3>Santuarios 5×5 y Retención Diaria</h3>
+        <p>El <strong>Polvo Lunar</strong> tiene su propia cadena de <strong>4 niveles</strong> (<em>Mota Nv. 1 → Vial Nv. 2 → Frasco Nv. 3 → Esencia Lunar Pura Nv. 4</em>, con <code>lunardust_01..04.png</code>; valen 1 / 2 / 4 / 10 y se recogen en cualquier nivel). Alimenta el Santuario de <strong>Leoneluz</strong> (1 Polvo por toque al Altar; tras 6 toques Leoneluz se duerme 4 h) hasta despertarlo, y sirve para acariciar una vez al día a las criaturas residentes. Cantidades exactas: manual, sección 7.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Pilar 4 · Arquitectura Modular</span>
+        <h3>Patrón Repetible por Capítulos</h3>
+        <p>Con el Capítulo 1 pulido y el Capítulo 2 (<em>Invernadero de Cristal Lunar</em>, 15 estados) ya ilustrado, añadir cada capítulo sigue una plantilla cerrada: 1) Arte evolutivo de estancia, 2) Mascota residente o Santuario 5×5, 3) Filas de tareas y diálogos, 4) Localización ES/EN y validación automática en Unity.</p>
+      </div>
+    </div>
+
+    <h2>Curva de Escalabilidad Evolutiva (Capítulos 1 al 33 + Secretas)</h2>
+    <table>
+      <thead>
+        <tr><th>Etapa / Rango</th><th>Tareas por Estancia</th><th>Santuarios 5×5 del Ala</th><th>Generadores Activos y Mecánicas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cap. 1 · Vestíbulo de los Ecos</strong><br><em>(Ala I · Onboarding)</em></td><td><strong>8 tareas</strong><br>(20 → 220 Mon.)</td><td><strong>Leoneluz</strong> (Cap. 1 · Altar 3 piezas + cadena 8 nv.)</td><td>El <strong>Caldero de Alquimia</strong> se monta en el primer minuto (4 piezas, 3 fusiones guiadas). Las piezas del <strong>Baúl del Conserje</strong> se reúnen durante el capítulo y la <strong>pieza clave</strong> llega al completar el Vestíbulo: el Baúl funciona desde el inicio del Cap. 2.</td></tr>
+        <tr><td><strong>Cap. 2–8 · Ala de los Fundadores</strong><br><em>(Invernadero, Biblioteca, Torre...)</em></td><td><strong>14 – 22 tareas</strong><br>(14 y 15 en los Cap. 2 y 3; de 20 a 22 desde el Cap. 4)</td><td><strong>Mapache-Caldero de Cobre</strong> (Cap. 4 · Altar de 5 piezas + cadena 8 nv.)</td><td>Desbloqueo del <strong>Multiplicador ×2 de Generadores</strong> a mitad del Cap. 2 (Tarea 7/14) y de la <strong>Caja Misteriosa</strong> (Tarea 5/14). Caldero + Baúl + introducción del <strong>Gran Astrolabio Celeste</strong>. Mascotas residentes (<em>Tortuga-Invernadero</em> ya ilustrada en 15 estados, <em>Ballena-Nube, Quokka, Gatito-Mandrágora, Oveja-Nube</em>) visitables en su estancia.</td></tr>
+        <tr><td><strong>Cap. 9–16 · Ala II (Jardines)</strong></td><td><strong>22 – 27 tareas</strong><br>(restauración por zonas)</td><td><strong>Esfinge-Cachorro</strong> (Cap. 9) y <strong>Fenrisol / Umbralobo</strong> (Cap. 13)</td><td>Incorporación del <strong>Gran Telar Encantado</strong>. Sub-generadores temporales de Nivel 8 (8 cargas), burbujas cronometradas y eventos semanales escalonados por rondas.</td></tr>
+        <tr><td><strong>Cap. 17–24 · Ala III (Saber y Alquimia)</strong></td><td><strong>26 – 28 tareas</strong><br>(tope equilibrado)</td><td><strong>Lince-Prisma del Octagrama</strong> (Cap. 19) y <strong>Zorro-Fénec de Obsidiana y Ámbar</strong> (Cap. 24)</td><td>Los 4 generadores principales + recetas combinadas de doble cadena (Nv. 7–8) y eventos competitivos/temporales.</td></tr>
+        <tr><td><strong>Cap. 25–33 · Ala IV (Subsuelo)</strong></td><td><strong>28 tareas máx.</strong><br>(múltiples sub-fases)</td><td><strong>Wyvern de Amatista y Musgo</strong> (Cap. 28) y <strong>Dragón-Ajolote de Tinta</strong> (Cap. 31)</td><td>Ciervo-Línea Ley pasa a Cap. 26 como residente; Wyvern (Cap. 28) y Dragón-Ajolote (Cap. 31) protagonizan los dos tableros especiales del Subsuelo.</td></tr>
+        <tr><td><strong>Ala V · 6 Secretas Legendarias</strong></td><td><strong>Astrolabio de Resonancia</strong><br>(Tablero Sello 4×4)</td><td>6 Guardianes Legendarios (<em>Dracolobo, Fénix, León de Vidriera, Draco de Papel Estelar, Lechuza Espectral, Quimera-Estrella</em>)</td><td>Se desbloquean mediante Tríos de Resonancia de criaturas ya rescatadas y utilizan Fragmentos de Memoria Estelar de visitas diarias para despejar Cristales de Fractura y revelar escenas del pasado.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 2. PANTALLAS Y UI AAA -->
+  <section id="pantallas">
+    <h2>Previsualización: Pantalla de Carga y Hub Vivo</h2>
+    <div class="mockup-wrap">
+      <div class="phone">
+        <img class="bg" src="Assets/Sprites/Fondos/Bg_Carga.png.jpg" alt="Fondo Carga">
+        <div class="overlay-top">
+          <div class="pill">¡Hola, Aster! · Nivel 1</div>
+          <div class="logo">STARFALL<br><span style="font-size:16px">Magic Academy</span></div>
+        </div>
+        <div class="overlay-bottom">
+          <div class="bar"><div class="bar-fill"></div></div>
+          <div class="tip">Onyx: Entrega pedidos para ganar Monedas y Polvo Lunar con el que rescatar criaturas.</div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <img class="bg" src="Assets/Sprites/Estancias/Estancia_Cap1_8.jpg" style="filter:brightness(0.75)" alt="Fondo Hub">
+        <div class="overlay-top" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill">Nv.1 · E:100 · Mon:0 · G:3 · Polvo:3</span>
+          <span class="pill">⚙ Ajustes</span>
+        </div>
+        <img class="hub-char" src="Assets/Sprites/Personajes/Char_Aster.png" alt="Aster">
+        <div class="hub-btns">
+          <div class="hub-btn">Grimorio</div>
+          <div class="hub-btn">Mapa y<br>Criaturas</div>
+          <div class="hub-btn">Misiones<br>(Nv.3+)</div>
+          <div class="hub-btn play">JUGAR</div>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;min-width:270px">
+        <span class="badge green">Estándar UI/UX AAA Implementado (Actualizado)</span>
+        <p><strong>1. Splash Limpio, Intro HD y Selector con Pedestal Rúnico:</strong> pantalla de carga 100% libre de superposiciones de tutorial; secuencia de 4 planos HD (<code>Intro_1..4</code> a 2048 px) con actualización atómica; Selector de Protagonista con <code>UI_PedestalRunico.png</code> alineado exactamente bajo los pies de Aster y Noctis.</p>
+        <p><strong>2. Tablero (7×9), Pedestal Rúnico y Cofres bajo demanda:</strong> generadores al 112% con pedestal rúnico rotatorio <code>generator_aura_ring.png</code> (118%×96%, 12°/s) y pulso 1.0→1.06 cada 1.6s; tarjetas de pedidos limpias (solo icono +25% con sombra, sin texto); tarjeta <em>Siguiente Reforma</em> y modal con <code>reno_vestibulo_01..08.png</code> + <code>modal_header_ornament.png</code>; cofres en estado <code>LockedReady</code> (<em>Iniciar apertura</em>, máx. 1 simultáneo, resto bloqueado como <em>Otro cofre abriéndose</em>); recolección con <code>PunchScale</code> y vuelo de 6 partículas en curva de Bézier al HUD.</p>
+        <p><strong>3. Hub Comercial Limpio, Sección Personal y Notificaciones Reactivas:</strong> medallones circulares <code>96×96 px</code> sin texto (<code>quests_medallion_icon</code>, <code>map_medallion_icon</code>, <code>sanctuary_medallion_icon</code>), escenario central vivo y botón <strong>JUGAR</strong> (<code>265×105 px</code>). <em>La distribución de botones y cuándo aparece cada uno se rige por el manual (sección 10): nunca se muestran botones de cosas que aún no existen.</em> Al pulsar el avatar superior izquierdo se abre el <strong>Expediente de Starfall</strong> (nombre editable, ID copiable, cambio de protagonista, acceso futuro a <em>Amigos y Regalos</em>, cuadrícula de <strong>39 Pistas/Insignias de la Fractura</strong> y resumen de Progreso).</p>
+        <p><strong>4. Grimorio Pulido (3 Pestañas):</strong> cabecera con <code>modal_header_ornament.png</code>; <em>Cadenas Mágicas</em> (<code>+2 Energía</code> Nv.1–5 / <code>+1 Gema</code> Nv.6–8 volando al HUD + <em>Reclamar todo</em>), <em>Criaturas Rescatadas</em> y <em>Crónicas de la Fractura</em>.</p>
+      </div>
+    </div>
+
+    <h2>Assets Oficiales de Interfaz, Fondos e Icono de App</h2>
+    <div class="grid">
+      <div class="card"><img src="Assets/Sprites/AppIcon.png" alt="AppIcon"><span class="badge green">Build Android</span><h3>AppIcon (Onyx)</h3><p>Icono oficial de la app: retrato luminoso de Onyx con ojos esmeralda-oro y estrella de 8 puntas.</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="Assets/Sprites/UI/UI_PedestalRunico.png" alt="Pedestal Rúnico"><img src="Assets/Sprites/UI/UI_Btn_Diario.png" alt="Botón Grimorio"></div><span class="badge green">UI/ Nuevos Iconos</span><h3>UI_PedestalRunico &amp; UI_Btn_Diario</h3><p>Pedestal rúnico bajo Aster y Noctis en la selección inicial y tomo arcano para el botón unificado <strong>Grimorio</strong> en el Hub.</p></div>
+      <div class="card"><img src="Assets/Sprites/Fondos/Bg_Tablero_Mascotas.png" alt="Bg_Tablero_Mascotas" style="object-fit:cover"><span class="badge purple">Santuario 5×5</span><h3>Bg_Tablero_Mascotas</h3><p>Santuario crepuscular para los tableros especiales de mascotas alimentados por Esencia Lunar Pura.</p></div>
+      <div class="card"><img src="Assets/Sprites/Fondos/Bg_SeleccionProta.png" alt="Bg_SeleccionProta" style="object-fit:cover"><span class="badge green">Fondos/</span><h3>Bg_SeleccionProta</h3><p>Escenario de bienvenida con pedestales rúnicos para elegir entre Aster y Noctis.</p></div>
+      <div class="card"><img src="Assets/Sprites/Fondos/Bg_MapaAcademia.png" alt="Bg_MapaAcademia" style="object-fit:cover"><span class="badge green">Fondos/</span><h3>Bg_MapaAcademia &amp; Plano_MapaAcademia</h3><p>Vista arquitectónica y plano celestial deslizable (<code>ScrollRect</code>) con pines circulares por estancia.</p></div>
+      <div class="card"><img src="Assets/Sprites/UI/UI_PanelContenedor.png" alt="UI_PanelContenedor"><span class="badge green">UI/ 9-Slice</span><h3>UI_PanelContenedor</h3><p>Marco azul medianoche con ribete dorado limpio para el Armario y ventanas modales.</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="Assets/Sprites/UI/UI_SlotAlmacen.png" alt="Slot"><img src="Assets/Sprites/UI/UI_CandadoAlmacen.png" alt="Candado"></div><span class="badge green">UI/ Armario</span><h3>UI_SlotAlmacen &amp; UI_CandadoAlmacen</h3><p>Ranuras limpias sin bordes blancos para inventario (<code>0/5</code> inicial) y expansión con Gemas.</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="Assets/Sprites/UI/UI_Icono_Mascotas_Spoiler.png" alt="Spoiler"><img src="Assets/Sprites/UI/UI_Icono_TableroMascotas.png" alt="Tablero Mascotas"></div><span class="badge purple">UI/ Santuario</span><h3>Santuario de Criatura</h3><p>Oculto durante las obras en Estancia; se desbloquea al completar la 8/8 para despertar al guardián.</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><img src="Assets/Sprites/UI/quests_medallion_icon.png" alt="Misiones"><img src="Assets/Sprites/UI/map_medallion_icon.png" alt="Mapa"><img src="Assets/Sprites/UI/sanctuary_medallion_icon.png" alt="Santuario"></div><span class="badge green">UI/ Medallones 96×96</span><h3>Medallones Circulares del Hub</h3><p>Sustituyen las cajas rectangulares: Misiones (izq.), Mapa y Santuario (der.), sin texto de título y con badges <code>!</code> reactivos.</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><img src="Assets/Sprites/UI/grimoire_dock_icon.png" alt="Grimorio"><img src="Assets/Sprites/UI/play_cauldron_icon.png" alt="Jugar"><img src="Assets/Sprites/UI/modal_header_ornament.png" alt="Ornamento"></div><span class="badge green">UI/ Dock y Modales</span><h3>Dock Inferior y Ornamento</h3><p>Grimorio (112×112), icono del botón JUGAR (265×105) y ornamento dorado de cabecera para modales.</p></div>
+      <div class="card"><img src="Assets/Sprites/Generadores/generator_aura_ring.png" alt="Aura Generador"><span class="badge purple">Generadores/</span><h3>Pedestal Rúnico (generator_aura_ring)</h3><p>Anillo mágico detrás de cada generador (118%×96%, y=-4f, rotación 12°/s en Z).</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><img src="Assets/Sprites/Reformas/reno_vestibulo_01.png" alt="R1"><img src="Assets/Sprites/Reformas/reno_vestibulo_02.png" alt="R2"><img src="Assets/Sprites/Reformas/reno_vestibulo_03.png" alt="R3"><img src="Assets/Sprites/Reformas/reno_vestibulo_04.png" alt="R4"><img src="Assets/Sprites/Reformas/reno_vestibulo_05.png" alt="R5"><img src="Assets/Sprites/Reformas/reno_vestibulo_06.png" alt="R6"><img src="Assets/Sprites/Reformas/reno_vestibulo_07.png" alt="R7"><img src="Assets/Sprites/Reformas/reno_vestibulo_08.png" alt="R8"></div><span class="badge green">Reformas/ Cap. 1</span><h3>reno_vestibulo_01..08</h3><p>8 ilustraciones reales vinculadas a las 8 tareas del Vestíbulo en <em>Siguiente Reforma</em> y el modal de tareas (150×150 px).</p></div>
+    </div>
+  </section>
+
+  <!-- 3. PERSONAJES -->
+  <section id="personajes">
+    <h2>Elenco Completo (11 Personajes · 44 Expresiones + Mascotas Clientes)</h2>
+    <p>Cada personaje cuenta con su ilustración de cuerpo entero y <strong>4 expresiones faciales</strong> (<code>_neutro</code>, <code>_feliz</code>, <code>_triste</code>, <code>_enfadado</code>). En el sistema de pedidos superiores participan todos los personajes (<strong>excluyendo siempre al protagonista elegido</strong>) más todas las mascotas rescatadas (Onyx, Leoneluz y residentes), sin repetir rostro ni objeto simultáneamente.</p>
+    <div class="grid">
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Aster.png" alt="Aster">
+        <span class="badge green">Protagonista Elegible</span>
+        <h3>Aster</h3>
+        <p>Heredera de la custodia del Ala de los Fundadores. Valiente, ingeniosa y con afinidad natural para canalizar magia estelar. Si el jugador elige a Noctis, Aster actúa como compañera y cliente en pedidos.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Noctis.png" alt="Noctis">
+        <span class="badge green">Protagonista Elegible</span>
+        <h3>Noctis</h3>
+        <p>Alternativa jugable como heredero de la custodia. Observador, sereno y metódico con las runas antiguas. Todos los guiones usan el token <code>{prota}</code> para adaptarse al personaje elegido.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Onyx.png" alt="Onyx">
+        <span class="badge purple">Guía Oficial / Mascota</span>
+        <h3>Onyx</h3>
+        <p>Gato negro mágico de ojos esmeralda-dorados. Sarcástico, leal y goloso; dirige el tutorial (FTUE), comenta cada descubrimiento y participa como cliente habitual en la barra de pedidos.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Mortimer.png" alt="Mortimer">
+        <span class="badge">Mentor / Retrato Encantado</span>
+        <h3>Mortimer Blackwood</h3>
+        <p>Antiguo director atrapado en un retrato de plata (<code>UI_MarcoMortimer.png</code>). Teatral, exigente y sabio; guarda los recuerdos clave de lo ocurrido la noche de la Fractura Estelar.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Lyra.png" alt="Lyra">
+        <span class="badge">Aliada · Ala II (Botánica)</span>
+        <h3>Lyra Bloom</h3>
+        <p>Aprendiz de herbología entusiasta, empática y algo despistada. Lidera la recuperación del Invernadero de Cristal Lunar (Cap. 2) y el cuidado de las criaturas de bosque.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Cedric.png" alt="Cedric">
+        <span class="badge">Rival · Óptica y Astronomía</span>
+        <h3>Cedric Vance</h3>
+        <p>Alumno prodigio elitista y competitivo. Oculta investigaciones propias sobre el Observatorio y sabe más sobre el origen interno de la Fractura de lo que admite.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Barnaby.png" alt="Barnaby">
+        <span class="badge cyan">Secundario · Fantasma Residente</span>
+        <h3>Barnaby Glimmer</h3>
+        <p>Antiguo alumno aristócrata convertido en fantasma amable y teatral de los comedores y claustros (<code>npc_barnaby</code>). Pide reliquias de limpieza aérea, velas y objetos de salón.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Selene.png" alt="Selene">
+        <span class="badge cyan">Secundaria · Maestra de Astronomía</span>
+        <h3>Profesora Selene Vane</h3>
+        <p>Docente veterana de cartografía celeste, elegante y enigmática (<code>npc_selene</code>). Solicita lentes, prismas de óptica estelar y cronómetros astronómicos.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Garrick.png" alt="Garrick">
+        <span class="badge cyan">Secundario · Maestro Artesano</span>
+        <h3>Maese Garrick Thorne</h3>
+        <p>Forjador y alquimista robusto y bonachón encargado de los talleres de la Academia (<code>npc_garrick</code>). Pide pociones, engastes de orfebrería y herramientas rúnicas.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Hesperia.png" alt="Hesperia">
+        <span class="badge cyan">Secundaria · Archivera</span>
+        <h3>Hesperia Quill</h3>
+        <p>Guardiana curiosa y meticulosa de la Biblioteca de las Sombras (<code>npc_hesperia</code>). Pide tintas doradas, sellos de lacre, pergaminos y grimorios de escritura mágica.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Personajes/Char_Toby.png" alt="Toby">
+        <span class="badge cyan">Secundaria · Cuidador Aprendiz</span>
+        <h3>Toby Pip</h3>
+        <p>Joven aprendiz alegre siempre acompañado de su polluelo estelar (<code>npc_toby</code>). Colabora en el Patio de Criaturas pidiendo brotes botánicos, pañuelos y amuletos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HISTORIA Y CAPÍTULO 1 -->
+  <section id="historia">
+    <h2>La Saga Principal — El Misterio de La Fractura Estelar</h2>
+    <div class="card">
+      <span class="badge purple">Arco Argumental Completo</span>
+      <p><strong>1. El Cataclismo (La Fractura Estelar):</strong> Hace diez años, una explosión de magia estelar descontrolada partió el cielo sobre la Academia de Magia de Starfall. El campus quedó en ruinas, cubierto de polvo estático y escombros arcanos, mientras decenas de criaturas mágicas quedaron atrapadas en estancias selladas.</p>
+      <p><strong>2. La Custodia del Ala de los Fundadores:</strong> El protagonista (<strong>Aster</strong> o <strong>Noctis</strong>) recibe una carta sellada con la estrella de ocho puntas que lo designa nuevo custodio. Junto a <strong>Onyx</strong> y el retrato parlante de <strong>Mortimer Blackwood</strong>, descubre que puede canalizar y fusionar la magia residual para restaurar la escuela piedra a piedra.</p>
+      <p><strong>3. La Conspiración Interna:</strong> Aunque la versión oficial habla de un accidente cósmico, las pistas ocultas en los archivos y observatorios (registradas en la pestaña <em>Crónicas de la Fractura</em> del Grimorio) revelan que <strong>alguien rompió el Sello del Observatorio desde dentro</strong>. Ala por ala, restaurando las 39 estancias y liberando a los 6 Guardianes Legendarios de la Cúpula Astral, el jugador reconstruirá la verdad detrás de la Fractura.</p>
+    </div>
+
+    <h2>Crónicas de la Fractura Estelar — Las 39 Pistas e Insignias (1 por Capítulo/Estancia)</h2>
+    <div class="callout">
+      <span class="badge purple">Expediente Personal · Colección Narrativa de 39 Insignias</span>
+      <p>Cada estancia restaurada (Capítulos 1 al 33 + 6 Secretas Legendarias) desbloquea una <strong>Insignia de Pista</strong> (<code>insignia_pista_01..39</code>) en el <strong>Expediente de Starfall</strong> (accesible pulsando el retrato del jugador arriba a la izquierda) y en la pestaña <em>Crónicas de la Fractura</em> del Grimorio. Al tocar cada insignia desbloqueada se lee el hallazgo narrativo que reconstruye la verdad sobre el octavo fundador exiliado.</p>
+      <p><strong>Tablero de investigación:</strong> las 39 insignias se agrupan por las <strong>5 Alas</strong>. Se desbloquean <strong>automáticamente</strong> al restaurar por completo su estancia. Se pueden consultar en cualquier momento desde el retrato del jugador (Expediente) o desde el Grimorio.<br>
+      <strong>Estados:</strong> <em>Bloqueada</em> → silueta oscura con un <strong>candado dorado</strong> · <em>Descubierta</em> → al tocarla se despliega su <strong>nota narrativa</strong> con la pista sobre el octavo fundador.<br>
+      <strong>Pendiente:</strong> sistema previsto para más adelante; no se implementa hasta que se decida su fase.</p>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Estancia / Capítulo</th><th>Archivo Insignia</th><th>Título de la Pista</th><th>Revelación Narrativa</th></tr></thead>
+      <tbody>
+        <tr><th colspan="5" style="background:#2a244d;color:#f6dca0">Ala I · Ala de los Fundadores (Cap. 1–8) — El Rastro del Sabotaje</th></tr>
+        <tr><td>01</td><td>Cap. 1 · El Vestíbulo de los Ecos</td><td><code>insignia_pista_01</code></td><td><strong>El Marco de Plata de Mortimer</strong></td><td>Mortimer recuerda que las runas de alarma del Sello fueron silenciadas desde dentro diez minutos antes de la explosión.</td></tr>
+        <tr><td>02</td><td>Cap. 2 · Invernadero de Cristal Lunar</td><td><code>insignia_pista_02</code></td><td><strong>El Sello de Media Luna Partida</strong></td><td>Hallado bajo el reloj solar junto a un rastro de escarcha antinatural procedente del Observatorio.</td></tr>
+        <tr><td>03</td><td>Cap. 3 · Biblioteca de las Sombras</td><td><code>insignia_pista_03</code></td><td><strong>El Folio Arrancado del Tratado Astral</strong></td><td>Hesperia descubre que alguien arrancó las páginas sobre cómo invertir la energía de un Sello Estelar días antes de la Fractura.</td></tr>
+        <tr><td>04</td><td>Cap. 4 · Torre de Alquimia y Pociones</td><td><code>insignia_pista_04</code></td><td><strong>El Frasco de Escarcha Negra</strong></td><td>Garrick identifica residuos de una poción prohibida capaz de congelar barreras rúnicas sin activar protecciones.</td></tr>
+        <tr><td>05</td><td>Cap. 5 · Comedor de las Velas Flotantes</td><td><code>insignia_pista_05</code></td><td><strong>El Registro de Cena Alterado</strong></td><td>Barnaby confirma que la noche de la Fractura alguien falsificó los turnos de guardia de los profesores en el libro del comedor.</td></tr>
+        <tr><td>06</td><td>Cap. 6 · Patio de las Criaturas Mágicas</td><td><code>insignia_pista_06</code></td><td><strong>La Pluma del Mensajero Nocturno</strong></td><td>Toby encuentra una pluma de lechuza espectral con restos de lacre de media luna junto a la verja sur.</td></tr>
+        <tr><td>07</td><td>Cap. 7 · Dormitorios de los Custodios</td><td><code>insignia_pista_07</code></td><td><strong>La Llave Maestra del Claustro</strong></td><td>Escondida bajo la tarima del cuarto de guardia, prueba que el saboteador pertenecía al círculo interno de Starfall.</td></tr>
+        <tr><td>08</td><td>Cap. 8 · Enfermería de la Luz Serena</td><td><code>insignia_pista_08</code></td><td><strong>La Firma de la Media Luna</strong></td><td>Días antes de la Fractura, alguien se curó aquí unas quemaduras de escarcha y firmó con una media luna en lugar de su nombre.</td></tr>
+
+        <tr><th colspan="5" style="background:#2a244d;color:#f6dca0">Ala II · Jardines y Claustros Laterales (Cap. 9–16) — El Secreto del Antiguo Consejo</th></tr>
+        <tr><td>09</td><td>Cap. 9 · Sala de Artefactos Arcanos</td><td><code>insignia_pista_09</code></td><td><strong>El Reloj Detenido a las 23:58</strong></td><td>Demuestra que el Sello no estalló por accidente, sino que fue abierto deliberadamente dos minutos antes de medianoche.</td></tr>
+        <tr><td>10</td><td>Cap. 10 · Cripta de los Fundadores</td><td><code>insignia_pista_10</code></td><td><strong>El Juramento de los Ocho</strong></td><td>Una lápida rúnica revela que los fundadores crearon ocho llaves maestras, pero una fue desterrada de los anales.</td></tr>
+        <tr><td>11</td><td>Cap. 11 · El Gran Observatorio Estelar</td><td><code>insignia_pista_11</code></td><td><strong>La Lente Desviada de Selene</strong></td><td>La profesora Selene comprueba que el telescopio fue apuntado hacia una estrella oscura no cartografiada.</td></tr>
+        <tr><td>12</td><td>Cap. 12 · Taller de Varitas y Runas</td><td><code>insignia_pista_12</code></td><td><strong>El Núcleo de Obsidiana Fundido</strong></td><td>Restos de una varita creada específicamente para canalizar magia de vacío sin quemar a su portador.</td></tr>
+        <tr><td>13</td><td>Cap. 13 · Galería de los Espejos Temporales</td><td><code>insignia_pista_13</code></td><td><strong>El Reflejo Encapuchado</strong></td><td>Los espejos conservan la silueta de una figura con un broche idéntico al blasón familiar de Cedric.</td></tr>
+        <tr><td>14</td><td>Cap. 14 · Piscinas de Cristal y Niebla</td><td><code>insignia_pista_14</code></td><td><strong>El Reflejo en el Agua Quieta</strong></td><td>El agua purificada muestra que la figura encapuchada dejó caer un amuleto protector antes de huir.</td></tr>
+        <tr><td>15</td><td>Cap. 15 · Torre del Reloj Celestial</td><td><code>insignia_pista_15</code></td><td><strong>El Péndulo Invertido</strong></td><td>El mecanismo celeste fue forzado en sentido contrario para retrasar la regeneración natural del escudo de la Academia.</td></tr>
+        <tr><td>16</td><td>Cap. 16 · Laberinto de los Setos Lunares</td><td><code>insignia_pista_16</code></td><td><strong>El Hilo de Plata</strong></td><td>Un hilo encantado marca un atajo secreto entre los jardines y la Cúpula. Alguien lo había preparado semanas antes.</td></tr>
+
+        <tr><th colspan="5" style="background:#2a244d;color:#f6dca0">Ala III · Saber y Alquimia (Cap. 17–24) — El Sacrificio de los Guardianes</th></tr>
+        <tr><td>17</td><td>Cap. 17 · Archivo Prohibido del Subsuelo</td><td><code>insignia_pista_17</code></td><td><strong>El Acta de Expulsión Borrada</strong></td><td>Un pergamino oculto revela el nombre tachado de un octavo miembro fundador expulsado por experimentar con el Nexo.</td></tr>
+        <tr><td>18</td><td>Cap. 18 · Puente de las Constelaciones</td><td><code>insignia_pista_18</code></td><td><strong>La Baldosa de Estrella Rota</strong></td><td>Marca el punto donde Mortimer interceptó al intruso minutos antes del colapso de la cúpula.</td></tr>
+        <tr><td>19</td><td>Cap. 19 · Cámara del Sello de Starfall</td><td><code>insignia_pista_19</code></td><td><strong>La Grieta Interior</strong></td><td>Las marcas de impacto prueban que Mortimer desvió la explosión hacia sí mismo para salvar a los estudiantes.</td></tr>
+        <tr><td>20</td><td>Cap. 20 · Puerto de los Dirigibles Estelares</td><td><code>insignia_pista_20</code></td><td><strong>El Cuaderno de Bitácora Sin Firma</strong></td><td>Un dirigible partió rumbo a la Cúpula Astral en mitad de la tormenta de polvo estático.</td></tr>
+        <tr><td>21</td><td>Cap. 21 · Jardines Colgantes de la Aurora</td><td><code>insignia_pista_21</code></td><td><strong>La Semilla Petrificada</strong></td><td>Absorbió la firma mágica del intruso, demostrando que no era Cedric sino un antiguo maestro dado por desaparecido.</td></tr>
+        <tr><td>22</td><td>Cap. 22 · Teatro de las Ilusiones</td><td><code>insignia_pista_22</code></td><td><strong>La Máscara del Octavo Fundador</strong></td><td>El telón encantado proyecta la verdadera identidad del conspirador oculto tras la media luna partida.</td></tr>
+        <tr><td>23</td><td>Cap. 23 · Conservatorio de las Esferas</td><td><code>insignia_pista_23</code></td><td><strong>La Partitura Muda</strong></td><td>La nana preferida del octavo fundador esconde, nota a nota, la secuencia que silenció las runas de alarma.</td></tr>
+        <tr><td>24</td><td>Cap. 24 · Observatorio del Cometa Ámbar</td><td><code>insignia_pista_24</code></td><td><strong>La Órbita de Retorno</strong></td><td>Los cálculos indican que la alineación estelar que permite abrir la Cúpula Astral se repite exactamente ahora.</td></tr>
+
+        <tr><th colspan="5" style="background:#2a244d;color:#f6dca0">Ala IV · Subsuelo y Cimientos (Cap. 25–33) — La Verdad Bajo las Raíces</th></tr>
+        <tr><td>25</td><td>Cap. 25 · Taller de Cartografía Celestial</td><td><code>insignia_pista_25</code></td><td><strong>El Mapa de las Líneas Ley</strong></td><td>Muestra que toda la magia drenada de la Academia fue redirigida hacia un punto bajo los cimientos.</td></tr>
+        <tr><td>26</td><td>Cap. 26 · Santuario de las Runas Antiguas</td><td><code>insignia_pista_26</code></td><td><strong>El Monolito Silenciado</strong></td><td>Una de las piedras de contención fue apagada usando sangre de linaje fundador.</td></tr>
+        <tr><td>27</td><td>Cap. 27 · Salón del Gran Consejo Mágico</td><td><code>insignia_pista_27</code></td><td><strong>El Octavo Trono Oculto</strong></td><td>Bajo el estrado aparece el trono sellado del fundador exiliado con el emblema de la media luna partida.</td></tr>
+        <tr><td>28</td><td>Cap. 28 · Cámara del Despertar Astral</td><td><code>insignia_pista_28</code></td><td><strong>El Crisol de Contención</strong></td><td>Aquí se intentó fabricar una réplica artificial de la Primera Estrella.</td></tr>
+        <tr><td>29</td><td>Cap. 29 · Scriptorium del Director Blackwood</td><td><code>insignia_pista_29</code></td><td><strong>La Carta Sin Enviar de Mortimer</strong></td><td>Dirigida a los padres de <strong>{prota}</strong>, revelando que tu familia es la heredera legítima de la custodia del Sello.</td></tr>
+        <tr><td>30</td><td>Cap. 30 · Claustro de las Aulas Nocturnas</td><td><code>insignia_pista_30</code></td><td><strong>La Pizarra de Ecuaciones Astrales</strong></td><td>Contiene la fórmula inversa necesaria para recomponer los fragmentos del Sello sin destruir la Academia.</td></tr>
+        <tr><td>31</td><td>Cap. 31 · Estanque de los Tinteros Antiguos</td><td><code>insignia_pista_31</code></td><td><strong>El Códice Sumergido</strong></td><td>Escrito con tinta estelar indeleble, detalla el ritual de vinculación con los Guardianes Legendarios.</td></tr>
+        <tr><td>32</td><td>Cap. 32 · Mina de los Cristales Durmientes</td><td><code>insignia_pista_32</code></td><td><strong>El Pozo de Luz Robada</strong></td><td>Aquí está guardada toda la magia que se drenó de la Academia. Sigue viva y se puede devolver.</td></tr>
+        <tr><td>33</td><td>Cap. 33 · Bóveda Celeste de la Cúpula Alta</td><td><code>insignia_pista_33</code></td><td><strong>La Llave de la Cúpula Astral</strong></td><td>El último sello físico que abre el paso hacia las seis cámaras secretas del firmamento.</td></tr>
+
+        <tr><th colspan="5" style="background:#2a244d;color:#f6dca0">Ala V · Cúpula Astral y Secretas Legendarias (Secretas I–VI) — La Memoria Final</th></tr>
+        <tr><td>34</td><td>Secreta I · Cámara del Eclipse Eterno</td><td><code>insignia_pista_34</code></td><td><strong>El Eco del Primer Eclipse</strong></td><td>Revela cómo el octavo fundador descubrió la grieta entre planos estelares.</td></tr>
+        <tr><td>35</td><td>Secreta II · Forja de las Constelaciones</td><td><code>insignia_pista_35</code></td><td><strong>La Chispa Original</strong></td><td>Muestra la creación del Sello de Starfall y el pacto original con las criaturas mágicas.</td></tr>
+        <tr><td>36</td><td>Secreta III · Nexo de la Primera Estrella</td><td><code>insignia_pista_36</code></td><td><strong>El Sacrificio de Mortimer</strong></td><td>Muestra en visión completa cómo Mortimer entregó su forma física para proteger el Nexo.</td></tr>
+        <tr><td>37</td><td>Secreta IV · Archivo Celeste de los Escribas</td><td><code>insignia_pista_37</code></td><td><strong>La Profecía del Nuevo Custodio</strong></td><td>Confirma que solo un custodio capaz de unir a todas las criaturas puede restaurar la armonía.</td></tr>
+        <tr><td>38</td><td>Secreta V · Cámara del Octavo Fundador</td><td><code>insignia_pista_38</code></td><td><strong>El Perdón del Octavo</strong></td><td>El octavo fundador quiso crear otra Primera Estrella y perdió el control. Su recuerdo pide reparar lo que rompió.</td></tr>
+        <tr><td>39</td><td>Secreta VI · Corona del Universo Starfall</td><td><code>insignia_pista_39</code></td><td><strong>El Sello Restaurado</strong></td><td>La verdad completa de la Fractura Estelar queda sellada en las estrellas y la Academia recupera todo su esplendor.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Guion Completo de Arranque — Intro Cinemática (4 Planos HD Sincronizados)</h2>
+    <div class="grid">
+      <div class="card"><span class="badge green">Plano 1/4 · La Noche de la Fractura</span><img src="Assets/Sprites/Intro/Intro_1.jpg" alt="Intro 1" style="object-fit:cover"><p class="quote">"Hace diez años, la Fractura Estelar partió el cielo sobre la Academia de Magia Starfall. Su sello arcano se hizo añicos... y las puertas se cerraron para siempre."</p></div>
+      <div class="card"><span class="badge green">Plano 2/4 · El Regreso a Starfall</span><img src="Assets/Sprites/Intro/Intro_2.jpg" alt="Intro 2" style="object-fit:cover"><p class="quote">"Esta noche, la vieja carta con la estrella de ocho puntas ha vuelto a brillar en tus manos. Al cruzar el portón en ruinas, alguien te aguarda entre la niebla."</p></div>
+      <div class="card"><span class="badge green">Plano 3/4 · Onyx, el Guardián</span><img src="Assets/Sprites/Intro/Intro_3.jpg" alt="Intro 3" style="object-fit:cover"><p class="quote">"Onyx: «Por fin llegas, aprendiz. La Academia recuerda tu magia, pero el Vestíbulo de los Ecos está hecho un desastre... y Mortimer no deja de quejarse desde su cuadro.»"</p></div>
+      <div class="card"><span class="badge green">Plano 4/4 · Tu Destino Comienza</span><img src="Assets/Sprites/Intro/Intro_4.jpg" alt="Intro 4" style="object-fit:cover"><p class="quote">"Onyx: «Antes de encender la primera chispa de restauración, dime... ¿quién cruza esta noche las puertas de Starfall?»"</p><p><small>→ Abre <strong>Selector de Protagonista</strong> con <code>UI_PedestalRunico</code> bajo Aster y Noctis.</small></p></div>
+    </div>
+
+    <h2>Diálogo de Entrada al Vestíbulo de los Ecos (Bocadillos en Cascada)</h2>
+    <div class="card">
+      <p><strong>1. Onyx</strong> <em>(derecha · expresión Triste)</em>: (Maúlla sacudiéndose el polvo luminoso) <em>"¡Por fin regresas! El Vestíbulo es un caos y Mortimer lleva horas rezongando."</em></p>
+      <p><strong>2. Mortimer</strong> <em>(derecha · expresión Enfadado · marco <code>UI_MarcoMortimer</code>)</em>: (Desde su cuadro) <em>"¡Si quieres saber qué causó la Fractura Estelar, enciende ese Caldero de Alquimia y limpia este desastre!"</em></p>
+      <p><strong>3. {prota}</strong> <em>(izquierda · expresión Feliz)</em>: <em>"Trato hecho, Mortimer. Destilaremos rocío purificador para devolverle la magia al Vestíbulo."</em></p>
+    </div>
+
+    <h2>Acto I — Capítulo 1: El Vestíbulo de los Ecos (8 Tareas, Reacciones y Pistas de Fractura)</h2>
+    <p>Cada reforma se paga con <strong>Monedas</strong>, aplica 1 mejora progresiva sobre la escena (<code>Estancia_Cap1_0.jpg</code> → <code>Estancia_Cap1_8.jpg</code>) con transición <em>crossfade</em> de 0.8s, aporta la XP principal para las subidas de nivel y desbloquea una pista real en <em>Crónicas de la Fractura</em>. Completar la 8/8 revela el botón <strong>Santuario de Criatura</strong> para despertar a <strong>Leoneluz</strong>.</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Tarea</th><th>Coste</th><th>Transformación Visual</th><th>Diálogo de Reacción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Barrer el polvo estático</strong></td><td>20 Mon.</td><td><code>Estancia_Cap1_1</code>: despeja escombros y pule el mármol central.</td><td class="quote"><strong>{prota}</strong> (Feliz): "Cero polvo y un suelo reluciente. Onyx, creo que le estamos cogiendo el truco al Caldero de Alquimia."</td></tr>
+        <tr><td>2</td><td><strong>Restaurar el gran vitral estelar</strong></td><td>30 Mon.</td><td><code>Estancia_Cap1_2</code>: repara el ventanal gótico proyectando luz estelar cálida.</td><td class="quote"><strong>Mortimer</strong> (Feliz): "Hmpf. Admito que esa luz estelar favorece bastante mi marco. Casi vuelvo a parecer joven."</td></tr>
+        <tr><td>3</td><td><strong>Encender la chimenea rúnica</strong></td><td>65 Mon.</td><td><code>Estancia_Cap1_3</code>: enciende llamas ámbar y runas en el hogar central.</td><td class="quote"><strong>Onyx</strong> (Feliz): (Se tumba frente a las llamas ámbar ronroneando sin pudor).</td></tr>
+        <tr><td>4</td><td><strong>Colocar la alfombra nocturna</strong></td><td>95 Mon.</td><td><code>Estancia_Cap1_4</code>: extiende alfombra azul medianoche con constelaciones doradas.</td><td class="quote"><strong>{prota}</strong> (Feliz): "Cero purpurina barata, cien por cien constelaciones. Aprobada."</td></tr>
+        <tr><td>5</td><td><strong>Reparar el mostrador de recepción</strong></td><td>120 Mon.</td><td><code>Estancia_Cap1_5</code>: restaura caoba oscura con libro de visitas encantado.</td><td class="quote"><strong>Mortimer</strong> (Neutro): "Ese libro lleva décadas queriendo apuntar tu nombre."</td></tr>
+        <tr><td>6</td><td><strong>Instalar la lámpara de velas flotantes</strong></td><td>150 Mon.</td><td><code>Estancia_Cap1_6</code>: cuelga candelabro dorado con velas suspendidas en la bóveda.</td><td class="quote"><strong>{prota}</strong> (Enfadado/Broma): "Si una vela cae sobre mi cabeza, Mortimer, te cuelgo en el sótano."</td></tr>
+        <tr><td>7</td><td><strong>Restaurar el marco de plata de Mortimer</strong></td><td>180 Mon.</td><td><code>Estancia_Cap1_7</code>: devuelve el brillo al retrato encantado desbloqueando recuerdos.</td><td class="quote"><strong>Mortimer</strong> (Triste/Serio): "¡Ah, qué alivio! Ahora sí puedo contarte qué ocurrió la noche de la Fractura Estelar..."</td></tr>
+        <tr><td>8</td><td><strong>Montar el rincón de descanso de Onyx</strong></td><td>220 Mon.</td><td><code>Estancia_Cap1_8</code>: sillón de terciopelo esmeralda y cojín real junto al fuego.</td><td class="quote"><strong>Onyx</strong> (Feliz): (Se enrosca en su trono de terciopelo. ¡Capítulo 1 completado y Santuario de Leoneluz desbloqueado!)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Capítulo 2: El Invernadero de Cristal Lunar (14 Tareas · 3.780 Monedas)</h2>
+    <p>Se desbloquea de forma fluida tras completar el Capítulo 1 (<code>8/8</code>) y hacer la primera visita al Santuario de <strong>Leoneluz</strong> (que se queda dormido hasta más adelante). Parte de <code>Estancia_Cap2_0</code> y evoluciona en 14 reformas hasta <code>Estancia_Cap2_14</code>, donde se desbloquea la mascota residente tocable <strong>Tortuga-Invernadero</strong> (<code>Tortuga-Invernadero.png</code>, premio diario de Energía o Monedas).</p>
+    <div class="card" style="margin-bottom:14px">
+      <span class="badge green">Diálogo de Entrada · Invernadero</span>
+      <p><strong>Lyra:</strong> «¡Por fin alguien rompe las enredaderas de la puerta! Llevaba semanas podando brotes lunares yo sola.»<br>
+      <strong>Onyx:</strong> (Estornuda una nube de polen brillante) «¿Quién dejó crecer helechos carnívoros sobre el mármol?»<br>
+      <strong>Lyra:</strong> «Soy Lyra, guardiana botánica. Si me ayudáis a restaurar el Invernadero de Cristal Lunar, las raíces antiguas nos dirán qué ocurrió la noche de la Fractura.»<br>
+      <strong>{prota}:</strong> «Cuenta con nosotros, Lyra. Devolveremos la luz a esta cúpula antes de que Onyx se coma un bulbo.»</p>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Tarea de Restauración (Cap. 2)</th><th>Coste</th><th>Cambio Visual (<code>Estancia_Cap2_1..14</code>)</th><th>Diálogo de Reacción</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Despejar el sendero de cristal</strong></td><td>120 Mon.</td><td><code>Estancia_Cap2_1</code>: retira cristales caídos y raíces secas del acceso principal.</td><td class="quote"><strong>Lyra</strong>: «¡Qué alivio! Por fin podemos caminar sin tropezar con zarzas de escarcha, {prota}.»</td></tr>
+        <tr><td>2</td><td><strong>Reparar la fuente de rocío lunar</strong></td><td>150 Mon.</td><td><code>Estancia_Cap2_2</code>: devuelve el agua encantada al corazón del invernadero.</td><td class="quote"><strong>Onyx</strong>: (Bebe una gota y sacude las orejas) «Agua fresca con sabor a menta estelar. Aceptable.»</td></tr>
+        <tr><td>3</td><td><strong>Sellar los paneles rotos de la cúpula</strong></td><td>170 Mon.</td><td><code>Estancia_Cap2_3</code>: sustituye el vidrio fracturado conservando la calidez botánica.</td><td class="quote"><strong>{prota}</strong>: «Ni una corriente fría más. La cúpula vuelve a reflejar las constelaciones.»</td></tr>
+        <tr><td>4</td><td><strong>Recuperar los bancales de hierbas</strong></td><td>190 Mon.</td><td><code>Estancia_Cap2_4</code>: renueva la tierra arcana de los primeros parterres de cultivo.</td><td class="quote"><strong>Lyra</strong>: «Las hojas de lavanda lunar ya están brotando. ¡Tu magia de fusión es maravillosa, {prota}!»</td></tr>
+        <tr><td>5</td><td><strong>Restaurar la mesa de injertos</strong><br><span class='badge purple'>Recompensa: 1× Caja Misteriosa</span></td><td>210 Mon.</td><td><code>Estancia_Cap2_5</code>: reconstruye el banco de madera noble y sus herramientas de cobre.</td><td class="quote"><strong>Cedric</strong>: «Una mesa digna de los viejos tratados de herbología. Me llevo un esqueje para mis pociones.»</td></tr>
+        <tr><td>6</td><td><strong>Encender los faroles de polen</strong></td><td>240 Mon.</td><td><code>Estancia_Cap2_6</code>: ilumina los arcos vegetales con luz cálida de luciérnagas arcanas.</td><td class="quote"><strong>Onyx</strong>: «Luces que flotan y zumban bajito... oficialmente este es mi segundo lugar favorito.»</td></tr>
+        <tr><td>7</td><td><strong>Desenredar el árbol de cristal central</strong><br><span class='badge green'>Desbloquea Multiplicador ×2</span></td><td>260 Mon.</td><td><code>Estancia_Cap2_7</code>: libera el tronco luminoso de las lianas oscuras de la Fractura.</td><td class="quote"><strong>Lyra</strong>: «Mira la corteza, {prota}: absorbió un eco de la noche de la Fractura. ¡Hay una pista grabada en la savia!»</td></tr>
+        <tr><td>8</td><td><strong>Reconstruir el puente de piedra musgosa</strong></td><td>280 Mon.</td><td><code>Estancia_Cap2_8</code>: une los dos lados del estanque interior con arcos tallados.</td><td class="quote"><strong>{prota}</strong>: «Sólido como el mármol del Vestíbulo y el doble de bonito.»</td></tr>
+        <tr><td>9</td><td><strong>Limpiar el estanque de nenúfares estelares</strong></td><td>300 Mon.</td><td><code>Estancia_Cap2_9</code>: purifica el agua estancada para que florezcan los nenúfares.</td><td class="quote"><strong>Cedric</strong>: «Fascinante... el agua del estanque neutraliza el polvo oscuro casi al instante.»</td></tr>
+        <tr><td>10</td><td><strong>Pulir las estanterías de semillas antiguas</strong></td><td>330 Mon.</td><td><code>Estancia_Cap2_10</code>: ordena los frascos de semillas raras rescatadas del olvido.</td><td class="quote"><strong>Mortimer</strong>: «¡Desde el Vestíbulo huelo esos frascos de mandrágora! Cuidado dónde los guardáis.»</td></tr>
+        <tr><td>11</td><td><strong>Instalar el irrigador de lluvia plateada</strong></td><td>350 Mon.</td><td><code>Estancia_Cap2_11</code>: coloca el mecanismo celeste que riega la cúpula con rocío fino.</td><td class="quote"><strong>Onyx</strong>: (Se esconde bajo un helecho) «Si me cae una sola gota encima, declaro la huelga de maullidos.»</td></tr>
+        <tr><td>12</td><td><strong>Despertar las orquídeas de eclipse</strong></td><td>370 Mon.</td><td><code>Estancia_Cap2_12</code>: hace florecer los ejemplares más raros en la galería elevada.</td><td class="quote"><strong>Lyra</strong>: «¡Sus pétalos violetas solo se abren cuando la magia de la Academia está en armonía!»</td></tr>
+        <tr><td>13</td><td><strong>Restaurar el reloj solar lunar</strong></td><td>390 Mon.</td><td><code>Estancia_Cap2_13</code>: calibra el cuadrante de latón y cuarzo bajo el centro de la cúpula.</td><td class="quote"><strong>{prota}</strong>: «Las agujas apuntan directo hacia la Biblioteca de las Sombras. Allí debe estar la siguiente pieza del misterio.»</td></tr>
+        <tr><td>14</td><td><strong>Preparar el lecho de musgo de la Tortuga-Invernadero</strong></td><td>420 Mon.</td><td><code>Estancia_Cap2_14</code>: desbloquea a <code>Tortuga-Invernadero.png</code> tocable en la estancia (Energía o Monedas diarias).</td><td class="quote"><strong>Lyra</strong>: «¡Mira quién asoma entre las flores, {prota}! La Tortuga-Invernadero ha despertado y nos regalará su magia cada día.»</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Crónicas de la Fractura · 2 Nuevas Pistas (Cap. 2)</span>
+      <p><strong>• Pista II.1 (Tarea 7/14 · <code>pista.c2_1</code>):</strong> La savia cristalizada del árbol central guarda un registro térmico: la noche de la Fractura, una onda helada cruzó el Invernadero desde el Observatorio hacia la Biblioteca.<br>
+      <strong>• Pista II.2 (Tarea 14/14 · <code>pista.c2_2</code>):</strong> Bajo el reloj solar lunar se halló un sello de cera con una media luna partida, idéntico al emblema borrado en el marco de Mortimer. Alguien del antiguo Consejo ocultó un tratado en la Biblioteca de las Sombras.</p>
+    </div>
+    <h2>Capítulo 3: La Biblioteca de las Sombras (15 Tareas · 6.675 Monedas)</h2>
+    <p>Se abre al completar el Capítulo 2 (<code>14/14</code>): el reloj solar lunar del Invernadero apunta hacia aquí. Parte de <code>Estancia_Cap3_0</code> y evoluciona en 15 reformas hasta <code>Estancia_Cap3_15</code>, donde despierta la mascota residente tocable <strong>Ballena-Nube Onírica</strong> (<code>Ballena-Nube Onírica.png</code>), que flota sobre la nube de los ventanales y da un regalo diario al acariciarla (2 Polvo Lunar). Guardiana: <strong>Hesperia Quill</strong>. En la estancia, la protagonista y Onyx se colocan a ambos lados del pedestal central, sobre la alfombra.</p>
+    <div class="card" style="margin-bottom:14px">
+      <span class="badge green">Diálogo de Entrada · Biblioteca</span>
+      <p><strong>Hesperia</strong> (Triste): «¡Cuidado con ese montón de pergaminos! Llevo diez años intentando sostener los techos con hechizos de costura y la tinta de sombra ya me llega a los tobillos.»<br>
+      <strong>Onyx</strong> (Neutro): (Sacude una pata llena de telarañas plateadas) «¿Alguien ha visto el rincón de las siestas o solo hay libros polvorientos?»<br>
+      <strong>{prota}</strong> (Feliz): «Venimos del Invernadero, Hesperia. El reloj solar lunar apuntaba directo aquí. Necesitamos saber qué ocurrió la noche de la Fractura.»<br>
+      <strong>Hesperia</strong> (Feliz): «¡Un custodio de verdad! Si me ayudáis a despejar la Biblioteca de las Sombras, os abriré la sección de los Tratados Astrales.»</p>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Tarea de Restauración (Cap. 3)</th><th>Coste</th><th>Cambio Visual (<code>Estancia_Cap3_1..15</code>)</th><th>Diálogo de Reacción</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Despejar los pasillos de libros caídos</strong></td><td>195 Mon.</td><td><code>Estancia_Cap3_1</code>: Retira pilas de tomos rotos, polvo estático y escombros del suelo de madera noble.</td><td class="quote"><strong>Hesperia</strong> (Feliz): «¡Por fin se ve el parqué! Prometo no volver a gritarle a un libro que se caiga, {prota}.»</td></tr>
+        <tr><td>2</td><td><strong>Restaurar la gran escalera de caracol</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>240 Mon.</td><td><code>Estancia_Cap3_2</code>: Repara los peldaños de roble oscuro y la barandilla de hierro forjado dorado hacia el altillo.</td><td class="quote"><strong>Onyx</strong> (Feliz): «Escaleras firmes... perfecto. Las alturas son mi territorio oficial para vigilar.»</td></tr>
+        <tr><td>3</td><td><strong>Encender los candelabros de lectura</strong><br><span class='badge purple'>Premio: Pieza del Astrolabio Nv. 3</span></td><td>270 Mon.</td><td><code>Estancia_Cap3_3</code>: Ilumina los atriles y las mesas bajas con lámparas de latón y luz ámbar cálida.</td><td class="quote"><strong>{prota}</strong> (Feliz): «Ya podemos leer sin dejarnos la vista. Esta biblioteca tiene un alma increíble.»</td></tr>
+        <tr><td>4</td><td><strong>Enderezar las estanterías oeste</strong></td><td>300 Mon.</td><td><code>Estancia_Cap3_4</code>: Recompone las estanterías altas de madera oscura y ordena cientos de lomos azul noche y esmeralda.</td><td class="quote"><strong>Hesperia</strong> (Neutro): «Aún faltan algunos tomos de astronomía, pero al menos ya no amenazan con aplastarnos.»</td></tr>
+        <tr><td>5</td><td><strong>Reparar la alfombra del círculo central</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>345 Mon.</td><td><code>Estancia_Cap3_5</code>: Extiende una alfombra circular azul medianoche con bordados dorados de constelaciones y fases lunares.</td><td class="quote"><strong>Onyx</strong> (Feliz): (Se frota el lomo contra el bordado) «Aprobada. Cero electricidad estática y suavidad real.»</td></tr>
+        <tr><td>6</td><td><strong>Reconstruir el pedestal del Gran Astrolabio</strong><br><span class='badge green'>Entrega la Pieza Clave del Astrolabio Celeste</span></td><td>375 Mon.</td><td><code>Estancia_Cap3_6</code>: Monta la base de mármol y latón en el centro de la sala, lista para sostener el Astrolabio Celeste.</td><td class="quote"><strong>Selene</strong> (Feliz): «Impresionante, {prota}. Con la pieza clave en su sitio, el Gran Astrolabio vuelve a cobrar vida. Ahora podréis fabricar óptica estelar y relojes arcanos.»</td></tr>
+        <tr><td>7</td><td><strong>Restaurar el mostrador de archivo</strong></td><td>405 Mon.</td><td><code>Estancia_Cap3_7</code>: Repara el gran escritorio curvo de Hesperia con tinteros de cristal y sellos de lacre dorado.</td><td class="quote"><strong>Hesperia</strong> (Feliz): «¡Mi santuario de orden! Tinteros limpios, plumas afiladas... me siento viva otra vez.»</td></tr>
+        <tr><td>8</td><td><strong>Limpiar los ventanales góticos altos</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>450 Mon.</td><td><code>Estancia_Cap3_8</code>: Despeja la escarcha y la suciedad de los ventanales, dejando entrar haces de luz lunar azulada.</td><td class="quote"><strong>{prota}</strong> (Neutro): «Esa luz hace que el polvo flotante parezca lluvia de estrellas.»</td></tr>
+        <tr><td>9</td><td><strong>Reactivar la escalera móvil de latón</strong></td><td>480 Mon.</td><td><code>Estancia_Cap3_9</code>: Devuelve el brillo y el carril dorado a la escalera deslizante de la galería superior.</td><td class="quote"><strong>Onyx</strong> (Enfadado/Broma): «Si os subís ahí arriba y no me dejáis ir en el escalón más alto, os tiro un diccionario.»</td></tr>
+        <tr><td>10</td><td><strong>Sellar la estantería de los Tratados Prohibidos</strong><br><span class='badge purple'>Pista de la Insignia 03</span></td><td>510 Mon.</td><td><code>Estancia_Cap3_10</code>: Repara la verja ornamentada de hierro y runas doradas que protege los libros antiguos.</td><td class="quote"><strong>Hesperia</strong> (Triste): «Aquí falta algo, {prota}... El Tratado Astral ha sido abierto a la fuerza. ¡Alguien arrancó un folio!»</td></tr>
+        <tr><td>11</td><td><strong>Colocar el globo celeste giratorio</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>555 Mon.</td><td><code>Estancia_Cap3_11</code>: Instala un gran globo armilar flotante con anillos dorados y estrellas luminosas junto al altar.</td><td class="quote"><strong>Selene</strong> (Neutro): «Las coordenadas coinciden con la lente desviada del Observatorio. Todo apunta a un sabotaje premeditado.»</td></tr>
+        <tr><td>12</td><td><strong>Restaurar los sillones de terciopelo esmeralda</strong></td><td>585 Mon.</td><td><code>Estancia_Cap3_12</code>: Sustituye los asientos rasgados por sillones orejeros de terciopelo verde esmeralda y cojines dorados.</td><td class="quote"><strong>Mortimer</strong> (Feliz): «Por fin un rincón decente donde descansar si alguna vez recupero mis piernas.»</td></tr>
+        <tr><td>13</td><td><strong>Desplegar los estandartes de los Fundadores</strong></td><td>615 Mon.</td><td><code>Estancia_Cap3_13</code>: Cuelga tapices en tonos púrpura real, azul noche y oro antiguo desde la galería alta.</td><td class="quote"><strong>{prota}</strong> (Feliz): «Qué contraste tan elegante. La Biblioteca vuelve a parecer el corazón de Starfall.»</td></tr>
+        <tr><td>14</td><td><strong>Encender los globos de luz onírica flotantes</strong><br><span class='badge green'>Desbloquea el Ticket Astral</span></td><td>660 Mon.</td><td><code>Estancia_Cap3_14</code>: Hace levitar decenas de esferas de luz cálida y neblina violeta suave bajo la bóveda de madera.</td><td class="quote"><strong>Hesperia</strong> (Feliz): «Mirad hacia arriba... la magia onírica ha vuelto. ¡Y este Ticket Astral acaba de aparecer entre las páginas!»</td></tr>
+        <tr><td>15</td><td><strong>Abrir el tragaluz para la Ballena-Nube Onírica</strong><br><span class='badge green'>Despierta a la Ballena-Nube Onírica</span></td><td>690 Mon.</td><td><code>Estancia_Cap3_15</code>: Despeja la cúpula alta por donde entra niebla estelar; aparece la Ballena-Nube Onírica flotando sobre los estantes.</td><td class="quote"><strong>Hesperia</strong> (Feliz): «¡Ha regresado! La Ballena-Nube Onírica vuelve a custodiar nuestros sueños. Cada día os recompensará si venís a acariciarla.»</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Gran Astrolabio Celeste y premios fijos (Cap. 3)</span>
+      <p><strong>• Al abrir la Biblioteca:</strong> 2 piezas del Astrolabio Nv. 3 (Onyx explica cómo fusionarlas).<br>
+      <strong>• Reforma 3:</strong> 1 pieza Nv. 3 · <strong>Reforma 6:</strong> la <strong>pieza clave</strong> Nv. 3 → 4 × Nv. 3 = Astrolabio Nv. 5 montado (Cofre del Custodio Nv. 2 de celebración y pedidos de Óptica y Relojes).<br>
+      <strong>• Reformas 2, 5, 8 y 11:</strong> 6 Motas de Polvo Lunar cada una · <strong>Reforma 14:</strong> el primer <strong>Ticket Astral</strong>.<br>
+      <strong>• Fin (15/15):</strong> Cofre Astral Nv. 2 + Esencia Lunar Pura (Polvo Nv. 4) + 40 Energía + 8 Gemas · despierta la Ballena-Nube Onírica.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Crónicas de la Fractura · Insignia 03 (Cap. 3)</span>
+      <p><strong>• Pista III.1 (Tarea 10/15 · <code>pista.c3_1</code>):</strong> Hesperia descubre que alguien arrancó exactamente las páginas que explican cómo invertir la energía de un Sello Estelar, días antes de la Fractura.<br>
+      <strong>• Insignia 03 · El Folio Arrancado del Tratado Astral</strong> (al completar la Biblioteca, 15/15): se confirma que el folio desapareció días antes de la Fractura.</p>
+    </div>
+    <h2>Capítulo 4: Torre de Alquimia y Pociones (20 Tareas · 7.875 Monedas)</h2>
+    <p>Se abre al completar la Biblioteca (15/15). Guardián: <strong>Maese Garrick Thorne</strong>. Al terminarla se abre el Santuario del <strong>Mapache-Caldero de Cobre</strong>. Parte de <code>Estancia_Cap4_0</code> y evoluciona en 20 reformas hasta <code>Estancia_Cap4_20</code>.</p>
+    <p><strong>Imagen de partida (<code>Estancia_Cap4_0</code>):</strong> Sala redonda de piedra con techo alto de vigas, vista de frente. <strong>Izquierda:</strong> horno de ladrillo apagado y estanterías caídas. <strong>Centro:</strong> suelo despejado para {prota} y Onyx, con un ventanal gótico negro de hollín al fondo. <strong>Derecha:</strong> alambique desmontado, vitrina cerrada y escalera rota hacia un altillo. Todo con hollín, cristales y escarcha oscura; luz violeta apagada.</p>
+    <div class="card" style="margin-bottom:14px">
+      <span class="badge green">Diálogo de Entrada · Torre de Alquimia</span>
+      <p><strong>Garrick</strong> (Enfadado): «¡Quietos ahí! Un paso más y pisáis un charco de poción saltarina. La última visita estuvo tres días rebotando.»<br>
+      <strong>Onyx</strong> (Neutro): (Levanta una pata, muy despacio) «Que conste que yo quería quedarme durmiendo en la Biblioteca.»<br>
+      <strong>{prota}</strong> (Neutro): «Venimos de parte de Hesperia. Alguien arrancó un folio del Tratado Astral, y creemos que usó sus fórmulas aquí.»<br>
+      <strong>Garrick</strong> (Triste): «¿En mi torre? Diez años llevo con el horno apagado... Aquella noche todo se cubrió de una escarcha que no se derrite.»<br>
+      <strong>Garrick</strong> (Feliz): «Ayudadme a encender esta torre y buscaremos juntos. ¡Garrick Thorne nunca deja una mezcla a medias!»</p>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Tarea de Restauración (Cap. 4)</th><th>Coste</th><th>Cambio Visual (<code>Estancia_Cap4_1..20</code>)</th><th>Diálogo de Reacción</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Barrer los cristales y el hollín</strong></td><td>175 Mon.</td><td><code>Estancia_Cap4_1</code>: Retira los frascos rotos y el hollín del suelo de piedra.</td><td class="quote"><strong>Garrick</strong> (Feliz): «¡Anda, si el suelo era gris! Yo juraba que era negro.»</td></tr>
+        <tr><td>2</td><td><strong>Reconstruir el horno de ladrillo</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>200 Mon.</td><td><code>Estancia_Cap4_2</code>: Repara el horno de la izquierda y enciende un fuego naranja y vivo.</td><td class="quote"><strong>Onyx</strong> (Feliz): (Se tumba delante) «Calor, buenas vistas y nadie alrededor. Este sitio ya es mío.»</td></tr>
+        <tr><td>3</td><td><strong>Cerrar la grieta del muro</strong></td><td>225 Mon.</td><td><code>Estancia_Cap4_3</code>: Tapa con piedra nueva la gran grieta de la pared del fondo.</td><td class="quote"><strong>{prota}</strong> (Neutro): «La grieta sigue teniendo escarcha por dentro. Esto no lo hizo el viento.»</td></tr>
+        <tr><td>4</td><td><strong>Levantar la mesa de trabajo</strong></td><td>245 Mon.</td><td><code>Estancia_Cap4_4</code>: Pone en pie la mesa de roble, con sus morteros y cucharas de cobre.</td><td class="quote"><strong>Garrick</strong> (Feliz): «¡Mi vieja mesa! Cada quemadura es un recuerdo. Esta de aquí fue un martes.»</td></tr>
+        <tr><td>5</td><td><strong>Ordenar la estantería de ingredientes</strong></td><td>270 Mon.</td><td><code>Estancia_Cap4_5</code>: Endereza las baldas de la izquierda y las llena de tarros de colores.</td><td class="quote"><strong>Lyra</strong> (Feliz): «¡He traído raíces y pétalos del Invernadero! Los que muerden llevan etiqueta roja.»</td></tr>
+        <tr><td>6</td><td><strong>Limpiar el ventanal de la torre</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>290 Mon.</td><td><code>Estancia_Cap4_6</code>: Quita el hollín del ventanal del fondo y deja entrar la luz de la luna.</td><td class="quote"><strong>{prota}</strong> (Feliz): «Desde aquí se ven las luces de toda la Academia. Cada vez hay más encendidas.»</td></tr>
+        <tr><td>7</td><td><strong>Unir las tuberías de cobre</strong></td><td>315 Mon.</td><td><code>Estancia_Cap4_7</code>: Conecta y pule las tuberías que cruzan el techo.</td><td class="quote"><strong>Garrick</strong> (Neutro): «Si silban, es buena señal. Si cantan, salid corriendo.»</td></tr>
+        <tr><td>8</td><td><strong>Encender las lámparas de burbuja</strong></td><td>335 Mon.</td><td><code>Estancia_Cap4_8</code>: Cuelga lámparas de cristal con burbujas violetas y doradas.</td><td class="quote"><strong>Onyx</strong> (Enfadado): «Una burbuja me ha mirado mal. Esto no va a quedar así.»</td></tr>
+        <tr><td>9</td><td><strong>Restaurar el armario de los frascos</strong><br><span class='badge purple'>Premio: 1 Caja Misteriosa</span></td><td>360 Mon.</td><td><code>Estancia_Cap4_9</code>: Repara el armario de madera oscura y alinea dentro los frascos limpios.</td><td class="quote"><strong>Barnaby</strong> (Feliz): «¡Qué frascos tan elegantes! En mis tiempos los usábamos para el ponche. Una sola vez.»</td></tr>
+        <tr><td>10</td><td><strong>Montar el gran alambique</strong></td><td>380 Mon.</td><td><code>Estancia_Cap4_10</code>: Arma a la derecha el alambique de cobre y cristal, con líquido turquesa.</td><td class="quote"><strong>Cedric</strong> (Neutro): «Está torcido dos grados. No es que me importe... Vale, ya lo enderezo yo.»</td></tr>
+        <tr><td>11</td><td><strong>Colgar los manojos de hierbas</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>405 Mon.</td><td><code>Estancia_Cap4_11</code>: Cuelga lavanda, menta y flores secas de las vigas.</td><td class="quote"><strong>Lyra</strong> (Feliz): «¡Ahora huele a campo y no a calcetín quemado! Perdón, Garrick.»</td></tr>
+        <tr><td>12</td><td><strong>Abrir la vitrina de las pociones prohibidas</strong><br><span class='badge purple'>Pista de la Insignia 04</span></td><td>430 Mon.</td><td><code>Estancia_Cap4_12</code>: Arregla la vitrina de hierro de la derecha; dentro queda un frasco negro con escarcha.</td><td class="quote"><strong>Garrick</strong> (Triste): «Esa poción congela las barreras de runas sin que salte ninguna alarma... Y falta justo la mitad del frasco.»</td></tr>
+        <tr><td>13</td><td><strong>Reparar la escalera del altillo</strong></td><td>450 Mon.</td><td><code>Estancia_Cap4_13</code>: Reconstruye los peldaños de madera y la barandilla de hierro.</td><td class="quote"><strong>Onyx</strong> (Feliz): «Un altillo calentito y sin corrientes. Retiro lo que dije de la Biblioteca.»</td></tr>
+        <tr><td>14</td><td><strong>Equilibrar la balanza dorada</strong><br><span class='badge purple'>Premio: 1 Ticket Astral</span></td><td>475 Mon.</td><td><code>Estancia_Cap4_14</code>: Coloca sobre la mesa una gran balanza dorada con pesas de estrella.</td><td class="quote"><strong>Garrick</strong> (Feliz): «¡Perfecta! Y mirad qué había debajo del plato: un Ticket Astral. Con razón siempre pesaba de más.»</td></tr>
+        <tr><td>15</td><td><strong>Extender la alfombra de las mezclas</strong></td><td>495 Mon.</td><td><code>Estancia_Cap4_15</code>: Cubre el centro con una alfombra violeta redonda de símbolos dorados.</td><td class="quote"><strong>Hesperia</strong> (Feliz): «Esos símbolos salen en mis libros más antiguos. Pisadlos con cariño, por favor.»</td></tr>
+        <tr><td>16</td><td><strong>Arreglar el gran fuelle</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>520 Mon.</td><td><code>Estancia_Cap4_16</code>: Repone el cuero y el latón del fuelle junto al horno, que arde más fuerte.</td><td class="quote"><strong>{prota}</strong> (Feliz): «Un empujón más y despertamos a la torre entera.»</td></tr>
+        <tr><td>17</td><td><strong>Llenar el estante de las pociones de colores</strong></td><td>540 Mon.</td><td><code>Estancia_Cap4_17</code>: Añade al fondo un estante con frascos de capas de colores que brillan.</td><td class="quote"><strong>Garrick</strong> (Neutro): «Alguien mezcló todos mis colores. Cuando acabemos, os enseño a separarlos. ¡Es un vicio!»</td></tr>
+        <tr><td>18</td><td><strong>Colgar el tapiz de los cuatro elementos</strong></td><td>565 Mon.</td><td><code>Estancia_Cap4_18</code>: Viste el muro con un tapiz de fuego, agua, tierra y aire en hilo de oro.</td><td class="quote"><strong>Mortimer</strong> (Feliz): «¿Ese tapiz sigue entero? ¡Se lo regalé yo a la torre! Bueno, se lo presté.»</td></tr>
+        <tr><td>19</td><td><strong>Encender el Gran Caldero de Cobre</strong></td><td>590 Mon.</td><td><code>Estancia_Cap4_19</code>: Pone al fondo el Gran Caldero, pulido, con vapor dorado y burbujas.</td><td class="quote"><strong>Garrick</strong> (Feliz): «¡Diez años esperando este borboteo! No estoy llorando, es el vapor.»</td></tr>
+        <tr><td>20</td><td><strong>Preparar el Altar de Cobre</strong><br><span class='badge green'>Abre el Santuario del Mapache-Caldero</span></td><td>610 Mon.</td><td><code>Estancia_Cap4_20</code>: Aparece junto al caldero un altar de cobre con una huella que brilla.</td><td class="quote"><strong>Onyx</strong> (Neutro): (Pega la oreja al cobre) «Aquí dentro ronca alguien. Y ronca peor que yo.»</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Premios fijos (Cap. 4)</span>
+      <p>• <strong>Reformas 2, 6, 11 y 16:</strong> 6 Motas de Polvo Lunar cada una.<br>
+      • <strong>Reforma 9:</strong> Caja Misteriosa · <strong>Reforma 14:</strong> Ticket Astral.<br>
+      • <strong>Fin (20/20):</strong> Cofre Astral Nv. 2 + 5 Viales de Polvo Lunar + 40 Energía + 10 Gemas.<br>
+      • <strong>Mapache-Caldero:</strong> su tablero se abre al terminar la Torre si Leoneluz ya está despierto. Si no, Onyx avisa y espera, como ya dice el manual.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Crónicas de la Fractura · Insignia 04 (Cap. 4)</span>
+      <p><strong>• Pista IV.1 (Tarea 12/20 · <code>pista.c4_1</code>):</strong> Garrick reconoce el frasco de la vitrina: una poción prohibida que congela las barreras de runas sin activar las alarmas. Falta la mitad, y en el tapón hay un resto de cera de vela del Comedor.<br>
+      <strong>• Insignia 04 · El Frasco de Escarcha Negra</strong>, al completar la estancia (20/20).<br>
+      <strong>• Hacia dónde sigue:</strong> La cera del tapón lleva al Comedor de las Velas Flotantes.</p>
+    </div>
+    <h2>Capítulo 5: Comedor de las Velas Flotantes (20 Tareas · 8.270 Monedas)</h2>
+    <p>Se abre al completar la Torre de Alquimia (20/20). Guardián: <strong>Barnaby Glimmer</strong>, el fantasma. Al terminarlo despierta el residente <strong>Quokka-Diente de León</strong>, al que se puede acariciar cada día. Parte de <code>Estancia_Cap5_0</code> y evoluciona en 20 reformas hasta <code>Estancia_Cap5_20</code>.</p>
+    <p><strong>Imagen de partida (<code>Estancia_Cap5_0</code>):</strong> Gran salón alargado de piedra clara, visto desde la entrada. <strong>Izquierda y derecha:</strong> dos mesas largas volcadas, con el pasillo central libre para {prota} y Onyx. <strong>Fondo:</strong> estrado de los profesores roto, chimenea apagada a un lado y puerta de la cocina al otro. <strong>Arriba:</strong> ventanales sucios y techo gris y agrietado. Platos rotos, cera seca y sillas por el suelo; luz azul y fría.</p>
+    <div class="card" style="margin-bottom:14px">
+      <span class="badge green">Diálogo de Entrada · Comedor</span>
+      <p><strong>Barnaby</strong> (Triste): «Bienvenidos al Comedor de las Velas Flotantes. La cena se servirá... con diez años de retraso.»<br>
+      <strong>Onyx</strong> (Feliz): «¿Alguien ha dicho cena?»<br>
+      <strong>{prota}</strong> (Neutro): «Garrick encontró cera de tus velas en un frasco prohibido. ¿Viste algo raro la noche de la Fractura, Barnaby?»<br>
+      <strong>Barnaby</strong> (Neutro): «Vi llegar a los profesores, vi enfriarse la sopa y, de pronto, todas las velas se apagaron a la vez.»<br>
+      <strong>Barnaby</strong> (Feliz): «Encended de nuevo mi salón y os abriré el libro de las cenas. ¡Allí se apuntaba todo, hasta quién repetía postre!»</p>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Tarea de Restauración (Cap. 5)</th><th>Coste</th><th>Cambio Visual (<code>Estancia_Cap5_1..20</code>)</th><th>Diálogo de Reacción</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Recoger los platos rotos y las sillas</strong></td><td>185 Mon.</td><td><code>Estancia_Cap5_1</code>: Despeja el suelo de loza, cubiertos y sillas volcadas.</td><td class="quote"><strong>Barnaby</strong> (Feliz): «¡Cuidado con los tenedores! Yo los atravieso, pero vosotros no.»</td></tr>
+        <tr><td>2</td><td><strong>Encender la gran chimenea</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>210 Mon.</td><td><code>Estancia_Cap5_2</code>: Repara la chimenea del fondo y enciende un fuego cálido.</td><td class="quote"><strong>Onyx</strong> (Feliz): «Dos chimeneas en dos salas. Por fin alguien entiende cómo se restaura una Academia.»</td></tr>
+        <tr><td>3</td><td><strong>Rascar la cera seca</strong></td><td>235 Mon.</td><td><code>Estancia_Cap5_3</code>: Limpia la cera vieja de las columnas, el suelo y los bancos.</td><td class="quote"><strong>{prota}</strong> (Feliz): «Debajo de la cera hay estrellas talladas. ¡Están por todas partes!»</td></tr>
+        <tr><td>4</td><td><strong>Levantar la mesa larga de la izquierda</strong></td><td>260 Mon.</td><td><code>Estancia_Cap5_4</code>: Pone en pie y barniza la mesa de la izquierda, con sus bancos.</td><td class="quote"><strong>Barnaby</strong> (Feliz): «¡Mi mesa! Yo me sentaba en la esquina, donde antes llegaba el pan.»</td></tr>
+        <tr><td>5</td><td><strong>Levantar la mesa larga de la derecha</strong></td><td>280 Mon.</td><td><code>Estancia_Cap5_5</code>: Pone en pie y barniza la mesa de la derecha, con sus bancos.</td><td class="quote"><strong>Cedric</strong> (Neutro): «Esta era la mesa de los que estudiaban. Quiero decir, la mía.»</td></tr>
+        <tr><td>6</td><td><strong>Limpiar los ventanales altos</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>305 Mon.</td><td><code>Estancia_Cap5_6</code>: Deja los ventanales limpios y entran rayos de luna azules y dorados.</td><td class="quote"><strong>Selene</strong> (Feliz): «Desde aquí se ve la Estrella del Norte justo a la hora de la cena. Nunca fue casualidad.»</td></tr>
+        <tr><td>7</td><td><strong>Pulir la vajilla de plata</strong></td><td>330 Mon.</td><td><code>Estancia_Cap5_7</code>: Llena el aparador con platos, copas y soperas brillantes.</td><td class="quote"><strong>Barnaby</strong> (Triste): «Brilla tanto que casi me veo reflejado. Casi.»</td></tr>
+        <tr><td>8</td><td><strong>Arreglar la puerta de la cocina encantada</strong><br><span class='badge purple'>Premio: 1 Caja Misteriosa</span></td><td>355 Mon.</td><td><code>Estancia_Cap5_8</code>: Repara la puerta de roble y sale una luz cálida con vapor.</td><td class="quote"><strong>Garrick</strong> (Feliz): «¡Huele a sopa! La cocina y la alquimia son lo mismo, pero a la sopa se la puede probar.»</td></tr>
+        <tr><td>9</td><td><strong>Colgar las lámparas de hierro</strong></td><td>380 Mon.</td><td><code>Estancia_Cap5_9</code>: Cuelga del techo dos grandes lámparas redondas de hierro negro y oro.</td><td class="quote"><strong>Onyx</strong> (Neutro): «Si me balanceo en una, ¿cuenta como reforma o como accidente?»</td></tr>
+        <tr><td>10</td><td><strong>Reconstruir el estrado de los profesores</strong></td><td>400 Mon.</td><td><code>Estancia_Cap5_10</code>: Repara la tarima del fondo y su mesa de madera tallada.</td><td class="quote"><strong>Mortimer</strong> (Feliz): «¡Mi estrado! Desde ahí di mis mejores discursos. Hubo quien aguantó despierto hasta el final.»</td></tr>
+        <tr><td>11</td><td><strong>Tapizar los sillones de los profesores</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>425 Mon.</td><td><code>Estancia_Cap5_11</code>: Coloca tras la mesa sillones de terciopelo azul noche y madera dorada.</td><td class="quote"><strong>Hesperia</strong> (Feliz): «El mío es el segundo por la izquierda. Aún guarda mi marcapáginas.»</td></tr>
+        <tr><td>12</td><td><strong>Restaurar el atril del libro de cenas</strong><br><span class='badge purple'>Pista de la Insignia 05</span></td><td>450 Mon.</td><td><code>Estancia_Cap5_12</code>: Aparece en el estrado un atril dorado con el gran libro abierto.</td><td class="quote"><strong>Barnaby</strong> (Enfadado): «¡Esta no es mi letra! Alguien cambió los turnos de guardia de aquella noche, y lo hizo en mi propio libro.»</td></tr>
+        <tr><td>13</td><td><strong>Colgar los estandartes de las cinco Alas</strong></td><td>475 Mon.</td><td><code>Estancia_Cap5_13</code>: Viste las paredes con cinco estandartes de colores bordados en oro.</td><td class="quote"><strong>{prota}</strong> (Feliz): «Cinco Alas y una sola mesa para todos. Así debía de sentirse Starfall.»</td></tr>
+        <tr><td>14</td><td><strong>Reparar el carrito de los postres</strong><br><span class='badge purple'>Premio: 1 Ticket Astral</span></td><td>495 Mon.</td><td><code>Estancia_Cap5_14</code>: Añade un carrito de latón con tartas, frutas y dulces que brillan.</td><td class="quote"><strong>Toby</strong> (Feliz): «¡Mi polluelo ha encontrado un Ticket Astral en la tarta! Ya solo quedan migas... de la tarta, digo.»</td></tr>
+        <tr><td>15</td><td><strong>Extender la alfombra del pasillo</strong></td><td>520 Mon.</td><td><code>Estancia_Cap5_15</code>: Cubre el pasillo central con una alfombra azul medianoche y dorada.</td><td class="quote"><strong>Onyx</strong> (Feliz): (Desfila por el centro) «No os levantéis. Bueno, sí, levantaos.»</td></tr>
+        <tr><td>16</td><td><strong>Vestir las mesas de gala</strong><br><span class='badge purple'>Premio: 6 Motas de Polvo Lunar</span></td><td>545 Mon.</td><td><code>Estancia_Cap5_16</code>: Pone manteles blancos con hilo de plata, platos y copas.</td><td class="quote"><strong>Barnaby</strong> (Feliz): «¡Los tenedores a la izquierda, siempre a la izquierda! Qué emoción, ya parece una fiesta.»</td></tr>
+        <tr><td>17</td><td><strong>Colocar los centros de flores lunares</strong></td><td>570 Mon.</td><td><code>Estancia_Cap5_17</code>: Decora las mesas con ramos de flores blancas y azules que brillan.</td><td class="quote"><strong>Lyra</strong> (Feliz): «Son del Invernadero y se abren cuando alguien se ríe. ¡Contadles un chiste!»</td></tr>
+        <tr><td>18</td><td><strong>Devolver las estrellas al techo</strong></td><td>595 Mon.</td><td><code>Estancia_Cap5_18</code>: Repara el techo y lo convierte en un cielo nocturno con constelaciones.</td><td class="quote"><strong>Selene</strong> (Neutro): «El techo muestra el cielo de aquella noche. Nos será muy útil cuando lleguemos al Observatorio.»</td></tr>
+        <tr><td>19</td><td><strong>Encender las velas flotantes</strong></td><td>615 Mon.</td><td><code>Estancia_Cap5_19</code>: Cientos de velas encendidas flotan sobre las mesas y llenan el salón de luz.</td><td class="quote"><strong>Barnaby</strong> (Feliz): (Se queda sin palabras por primera vez en cien años) «...Ya podéis pasar a cenar.»</td></tr>
+        <tr><td>20</td><td><strong>Plantar el rincón de los dientes de león</strong><br><span class='badge green'>Despierta el Quokka-Diente de León</span></td><td>640 Mon.</td><td><code>Estancia_Cap5_20</code>: Aparece junto a la chimenea un macetero con dientes de león y el Quokka.</td><td class="quote"><strong>Toby</strong> (Feliz): «¡Un Quokka-Diente de León! Sus semillas vuelan hacia el Patio de las Criaturas. ¡Quiere que las sigamos!»</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Premios fijos (Cap. 5)</span>
+      <p>• <strong>Reformas 2, 6, 11 y 16:</strong> 6 Motas de Polvo Lunar cada una.<br>
+      • <strong>Reforma 8:</strong> Caja Misteriosa · <strong>Reforma 14:</strong> Ticket Astral.<br>
+      • <strong>Fin (20/20):</strong> Cofre Astral Nv. 2 + 5 Viales de Polvo Lunar + 40 Energía + 10 Gemas · despierta el Quokka-Diente de León.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <span class="badge purple">Crónicas de la Fractura · Insignia 05 (Cap. 5)</span>
+      <p><strong>• Pista V.1 (Tarea 12/20 · <code>pista.c5_1</code>):</strong> Barnaby descubre que alguien imitó su letra en el libro de cenas para cambiar los turnos de guardia de los profesores la noche de la Fractura.<br>
+      <strong>• Insignia 05 · El Registro de Cena Alterado</strong>, al completar la estancia (20/20).<br>
+      <strong>• Hacia dónde sigue:</strong> Las semillas del Quokka vuelan hacia el Patio de las Criaturas Mágicas (Cap. 6).</p>
+    </div>
+    <h2>Juego de las Pociones (minijuego de Garrick)</h2>
+    <div class="card">
+      <span class="badge green">Se abre al completar la Torre de Alquimia (Cap. 4)</span>
+      <p>Un juego aparte para seguir jugando cuando se acaba la energía. Garrick lo anuncia en la tarea 17 de la Torre y Onyx lo enseña la primera vez que el jugador se queda sin energía.</p>
+      <p><strong>Cómo se juega:</strong> hay varios frascos con capas de colores mezcladas y uno o dos vacíos. Se toca un frasco y luego otro, y el color de arriba se vierte. Solo se puede verter sobre el mismo color o en un frasco vacío. Se gana cuando cada frasco tiene un solo color.</p>
+      <p><strong>• Velas:</strong> 5 propias, no gasta energía. Solo se pierde una al abandonar o reiniciar un nivel, y se recuperan solas con el tiempo.<br>
+      <strong>• Premios:</strong> 15 monedas por nivel, con un máximo de 5 niveles premiados al día, y alguna Mota de Polvo Lunar. Se puede seguir jugando sin premio. <strong>Nunca da energía.</strong><br>
+      <strong>• Niveles:</strong> empiezan con 3 colores y se complican poco a poco. Todos tienen solución comprobada.<br>
+      <strong>• Ayudas:</strong> botón de deshacer y un símbolo en cada color, para quien no los distingue bien.<br>
+      <strong>• Arte:</strong> un fondo, un frasco y un botón. Los líquidos los dibuja el juego. Reglas y cantidades: manual, sección 9.</p>
+    </div>
+  </section>
+
+  <!-- 5. ALAS Y ESTANCIAS -->
+  <section id="alas">
+    <h2>Mapa Interactivo de la Academia: 5 Alas, 39 Estancias y Sistema Dual de Mascotas</h2>
+    <p><strong>Sistema Dual de Criaturas:</strong><br>
+    • <strong>✦ Santuarios con Tablero Especial 5×5 (2 por Ala regular · 8 en total):</strong> Se alimentan con <strong>Polvo Lunar</strong> (1 Polvo por toque al Altar; la criatura se duerme tras 6 toques durante 4 h); primero ensamblan su generador santuario y luego fusionan la cadena de 8 niveles de la criatura hasta despertarla con <em>Invocar</em>. Solo hay <strong>un tablero de criatura activo a la vez</strong>.<br>
+    • <strong>🐾 Mascotas Residentes de Estancia (25 criaturas):</strong> Se desbloquean directamente al restaurar su estancia y se quedan viviendo en ella. Al volver a visitar las estancias restauradas cada día, el jugador puede acariciarlas <strong>una vez al día</strong> gastando <strong>2 de Polvo Lunar</strong> para recibir un pequeño premio (Monedas, Energía o, a veces, 1 Gema). Antes de la Estancia 4 solo hay dos: Tortuga-Invernadero (Cap. 2) y Ballena-Nube Onírica (Cap. 3).</p>
+
+    <div class="card" style="margin-bottom:18px">
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <img id="img-mapa-dual" src="Assets/Sprites/Fondos/Bg_MapaAcademia.png" alt="Bg_MapaAcademia" style="width:260px;height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--border);padding:0">
+          <button id="btn-mapa-dual" class="filter-btn active" onclick="alternarMapaDual(this)">Vista Academia ↔ Plano Celestial</button>
+        </div>
+        <div style="flex:1;min-width:260px">
+          <span id="badge-mapa-dual" class="badge green">Esquema Arquitectónico — Vista Academia (de abajo arriba)</span>
+          <p id="desc-mapa-dual">• <strong>Ala IV · Subsuelo y Cimientos</strong> (Y 0.08–0.26): Cap. 25–33 · Tableros: <em>Wyvern de Amatista</em> y <em>Dragón-Ajolote</em><br>
+             • <strong>Ala I · Ala de los Fundadores</strong> (Y 0.28–0.45): Cap. 1–8 · Tableros: <em>Leoneluz</em> y <em>Mapache-Caldero de Cobre</em><br>
+             • <strong>Ala II · Jardines y Claustros Laterales</strong> (Y 0.38–0.55): Cap. 9–16 · Tableros: <em>Esfinge-Cachorro</em> y <em>Fenrisol / Umbralobo</em><br>
+             • <strong>Ala III · Saber y Alquimia</strong> (Y 0.52–0.72): Cap. 17–24 · Tableros: <em>Lince-Prisma</em> y <em>Zorro-Fénec</em><br>
+             • <strong>Ala V · Cúpula Astral y 6 Secretas Legendarias</strong> (Y 0.75–0.95): Secretas I–VI (Astrolabio de Resonancia · Tablero Sello 4×4)</p>
+          <div class="filter-bar" id="filtros-ala">
+            <button class="filter-btn active" onclick="filtrarAlas('all', this)">Todas (39)</button>
+            <button class="filter-btn" onclick="filtrarAlas('ala0', this)">Ala I · Fundadores</button>
+            <button class="filter-btn" onclick="filtrarAlas('ala1', this)">Ala II · Jardines</button>
+            <button class="filter-btn" onclick="filtrarAlas('ala2', this)">Ala III · Alquimia</button>
+            <button class="filter-btn" onclick="filtrarAlas('ala3', this)">Ala IV · Subsuelo</button>
+            <button class="filter-btn" onclick="filtrarAlas('ala4', this)">Ala V · Secretos</button>
+          </div>
+          <div class="filter-bar" id="filtros-mascota">
+            <button class="filter-btn active" onclick="filtrarMascota('all', this)">Todas las Mascotas</button>
+            <button class="filter-btn" onclick="filtrarMascota('especial', this)">✦ Santuario Tablero 5×5 (Polvo Lunar)</button>
+            <button class="filter-btn" onclick="filtrarMascota('residente', this)">🐾 Residentes Visitables (Premio en Estancia)</button>
+            <button class="filter-btn" onclick="filtrarMascota('legendaria', this)">★ Guardianes Secretos (Ala V)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="contenedor-alas"></div>
+  </section>
+
+  <!-- 6. CATÁLOGO Y MASCOTAS -->
+  <section id="catalogo">
+    <h2>Generadores Principales (4) y Generadores de Santuario (Altar Lunar y Altar de Cobre)</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="Assets/Sprites/Generadores/Gen_Caldero_4.png" alt="Caldero Alquimia">
+        <span class="badge green">gen_caldero_alquimia (Cap. 1)</span>
+        <h3>Caldero de Alquimia</h3>
+        <p>Se monta al empezar el juego fusionando 4 piezas (<code>Gen_Caldero_1..3</code> → <code>Gen_Caldero_4</code>). Genera <strong>Alquimia y Pociones</strong> y <strong>Crecimiento Botánico</strong>. Recortado por bounding-box al 112% con sombra de contacto y partículas para destacar sobre piezas normales.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Generadores/Gen_Baul_4.png" alt="Baúl Conserje">
+        <span class="badge">gen_baul_conserje (activo desde Cap. 2)</span>
+        <h3>Baúl del Conserje</h3>
+        <p>Se construye fusionando <code>baul_pieza_01..04</code>: unas piezas esperan en telarañas del tablero inicial, otras llegan con el Nv. 4 de cuenta y la <strong>pieza clave</strong> al completar el Vestíbulo. Genera <strong>Limpieza Aérea</strong> y <strong>Escritura Mágica</strong> (sus pedidos no aparecen hasta montarlo).</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Generadores/Gen_Astrolabio_4.png" alt="Astrolabio Celeste">
+        <span class="badge">gen_astrolabio_celeste (Nv. 1–5 · Cap. 3)</span>
+        <h3>Gran Astrolabio Celeste</h3>
+        <p>Nace en <strong>Nv. 5</strong> (más lento de construir que el Baúl): se monta en la Reforma 6 de la Biblioteca de las Sombras con su <strong>pieza clave</strong>. Sus piezas (<code>astrolabio_pieza_01..04</code>, 16 de Nv. 1 en total) llegan solo en momentos fijos: 2 × Nv. 3 al abrir la Biblioteca, Nv. 3 en la Reforma 3 y la pieza clave Nv. 3 en la Reforma 6. Genera <strong>Relojes Astronómicos</strong> y <strong>Óptica Estelar</strong>.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Generadores/Gen_Telar_4.png" alt="Telar Encantado">
+        <span class="badge">gen_telar_encantado (Nv. 1–4)</span>
+        <h3>Gran Telar Encantado</h3>
+        <p>Genera <strong>Sastrería Arcana</strong> y <strong>Orfebrería y Joyas Arcanas</strong>.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Generadores/Gen_Altar_Lunar.png" alt="Altar Lunar">
+        <span class="badge purple">Gen_Altar_Lunar (Santuario Cap. 1)</span>
+        <h3>Altar Lunar del Santuario</h3>
+        <p>Se ensambla en el tablero 5×5 de Leoneluz fusionando <code>altar_pieza_01..03</code>. Consume <strong>Esencia Lunar Pura</strong> por toque para soltar la cadena de 8 niveles de Leoneluz.</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Generadores/Altar_Cobre_5.png" alt="Altar de Cobre Alquímico">
+        <span class="badge purple">gen_altar_cobre (Santuario Cap. 4 · 5 Nv.)</span>
+        <h3>Altar-Caldero de Cobre Supremo</h3>
+        <p>Generador del segundo Santuario del Ala I (<em>Mapache-Caldero de Cobre</em>): se ensambla fusionando 5 niveles (<code>altar_cobre_01..05</code>) antes de generar la cadena evolutiva del mapache.</p>
+      </div>
+    </div>
+
+    <h2>Cadena Especial de Mascota Cap. 1: Leoneluz (Mascota_Leoneluz_1..8)</h2>
+    <p>En el Santuario Especial 5×5, cada fusión a partir del Nivel 3 suelta automáticamente recursos bonus (Monedas en Nv. 3–4, Energía en Nv. 5–6, Gemas en Nv. 7). Al alcanzar el <strong>Nivel 8</strong>, Leoneluz queda rescatado definitivamente.</p>
+    <div class="chain-row" id="c-leoneluz"></div>
+
+    <h2>Cadena Especial de Mascota Cap. 4: Mapache-Caldero de Cobre (Mascota_Mapache_1..8)</h2>
+    <p>Segundo Santuario Especial 5×5 del Ala I (<em>Torre de Alquimia y Pociones</em>): evoluciona desde la Bellota de Cobre Estelar hasta el Mapache-Caldero con coraza alquímica de cobre y gema turquesa.</p>
+    <div class="chain-row" id="c-mapache"></div>
+
+    <h2>1. Limpieza Aérea (limpieza_01..08)</h2>
+    <div class="chain-row" id="c-limpieza"></div>
+
+    <h2>2. Escritura Mágica (escritura_01..08)</h2>
+    <div class="chain-row" id="c-escritura"></div>
+
+    <h2>3. Crecimiento Botánico (botanica_01..08)</h2>
+    <div class="chain-row" id="c-botanica"></div>
+
+    <h2>4. Alquimia y Pociones (alquimia_01..08)</h2>
+    <div class="chain-row" id="c-alquimia"></div>
+
+    <h2>5. Óptica Estelar (cristales_01..08)</h2>
+    <div class="chain-row" id="c-optica"></div>
+
+    <h2>6. Orfebrería y Joyas Arcanas (joyeria_01..08)</h2>
+    <div class="chain-row" id="c-joyas"></div>
+
+    <h2>7. Relojes Astronómicos (astronomia_01..08)</h2>
+    <div class="chain-row" id="c-relojes"></div>
+
+    <h2>8. Sastrería Arcana (sastreria_01..08)</h2>
+    <div class="chain-row" id="c-sastreria"></div>
+
+    <h2>9. Recursos (1 → 4 → 10 → 40 → 100), Polvo Lunar (4 Nv.) y Cofres</h2>
+    <div class="grid">
+      <div class="card"><img src="Assets/Sprites/Recursos/Moneda_5.png" alt="Monedas"><span class="badge">moneda_01..05 (Nvl. Máx.)</span><h3>Monedas Arcanas</h3><p>1 → 4 → 10 → 40 → 100. Fusionables en tablero hasta Nivel 5; recolección con vuelo de 6 partículas Bézier al HUD.</p></div>
+      <div class="card"><img src="Assets/Sprites/Recursos/Gema_5.png" alt="Gemas"><span class="badge">gema_01..05 (Nvl. Máx.)</span><h3>Gemas Estelares</h3><p>1 → 4 → 10 → 40 → 100. <strong>Protagonista del tutorial del 1.er Cofre del Custodio</strong> (fusión <code>Gema_4 + Gema_4 → Gema_5</code>). Amplían el Armario, aceleran cofres y recargan Energía.</p></div>
+      <div class="card"><img src="Assets/Sprites/Recursos/Energia_5.png" alt="Energía"><span class="badge">energia_01..05 (Nvl. Máx.)</span><h3>Energía Pura</h3><p>1 → 4 → 10 → 40 → 100. Fusionable hasta el Núcleo Estelar Máximo (100 Energía). Cuando se agota, abre el modal de recarga (primera recarga de +100 gratuita y siguientes por anuncio o Gemas).</p></div>
+      <div class="card"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><img src="Assets/Sprites/Recursos/lunardust_01.png" alt="P1"><img src="Assets/Sprites/Recursos/lunardust_02.png" alt="P2"><img src="Assets/Sprites/Recursos/lunardust_03.png" alt="P3"><img src="Assets/Sprites/Recursos/lunardust_04.png" alt="P4"></div><span class="badge cyan">polvo_lunar_01..04 (4 Niveles)</span><h3>Polvo Lunar (Mota → Vial → Frasco → Esencia)</h3><p><strong>Nv. 1–4:</strong> <code>lunardust_01..04.png</code>, valen <strong>1 / 2 / 4 / 10</strong> y se recogen en cualquier nivel (al recoger vuelan 6 partículas en curva Bézier al icono <code>lunardust_04</code> del HUD). Santuario de Leoneluz: 1 Polvo por toque, se duerme tras 6 toques (4 h), sin fases.</p></div>
+      <div class="card"><img src="Assets/Sprites/Recursos/Cofre_Custodio_2.png" alt="Cofre Custodio"><span class="badge green">cofre_custodio_01..02 (LockedReady)</span><h3>Cofre del Custodio (Nvl. Máx. en Nv. 2)</h3><p>Llega en estado <code>LockedReady</code> (sin contar hasta pulsar <em>Iniciar apertura</em>; máx. <strong>1 cofre abriéndose simultáneamente</strong>, el resto muestra botón gris <em>Otro cofre abriéndose</em>). 5 min (Nv.1) / 12 min (Nv.2); 1.ª apertura gratis en tutorial.</p></div>
+      <div class="card"><img src="Assets/Sprites/Recursos/Cofre_Astral_2.png" alt="Cofre Astral"><span class="badge purple">cofre_astral_01..02 (4 / 7 cargas)</span><h3>Cofre Astral</h3><p>Premio de Santuarios Especiales, fin de capítulo y hitos altos de Misiones Semanales.</p></div>
+      <div class="card"><img src="Assets/Sprites/Recursos/Consumible_CajaMisterio.png" alt="Caja Misteriosa"><span class="badge purple">consumible_caja_misterio</span><h3>Caja Misteriosa (?)</h3><p>Modal de <strong>Elección de 3 Cartas</strong> filtradas según los pedidos activos (ver Sección 10).</p></div>
+    </div>
+
+    <h2>10. Consumibles Especiales (Desbloqueo Progresivo Cap. 2 y Cap. 3)</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="Assets/Sprites/Recursos/Consumible_CajaMisterio.png" alt="Caja Misteriosa">
+        <span class="badge green">consumible_caja_misterio · Desde Cap. 2 (Tarea 5/14)</span>
+        <h3>Caja Misteriosa (?)</h3>
+        <p><strong>Aparición:</strong> Se introduce en la Tarea 5/14 del Capítulo 2 (<em>Invernadero de Cristal Lunar</em>). Otras fuentes: según el manual (<code>ARCHITECTURE_AND_RULES.md</code>).<br>
+        <strong>Mecánica:</strong> Al tocarla abre un modal de <strong>Elección de 3 Cartas</strong> con piezas filtradas directamente de los pedidos activos arriba.<br>
+        <strong>Expansión v2:</strong> Variantes temáticas (<em>Caja Botánica</em>, <em>Caja de Alquimia</em>, <em>Caja Real</em>).</p>
+      </div>
+      <div class="card">
+        <img src="Assets/Sprites/Recursos/Consumible_TicketAstral.png" alt="Ticket Astral">
+        <span class="badge purple">consumible_ticket_astral · Desde Cap. 3</span>
+        <h3>Ticket Astral / Pase de la Fortuna</h3>
+        <p><strong>Aparición:</strong> Se desbloquea a partir del Capítulo 3 (<em>Biblioteca de las Sombras</em>). El primero sale en la <strong>Reforma 14 de la Biblioteca</strong> (Hesperia lo encuentra entre las páginas). Otras fuentes: pendientes de decidir.<br>
+        <strong>Mecánica:</strong> Abre las <strong>Cartas de la Fortuna Estelar</strong>: 3 cartas boca abajo y se elige una; las tres tienen premio (<strong>+40 Energía, +10 Gemas o 3 Motas de Polvo Lunar</strong>, en orden al azar). El Ticket solo se gasta al elegir carta. El acelerador de generador llegará con el Reloj de Arena.<br>
+        <strong>Expansión v2:</strong> <em>Tickets de Plata, Oro y Eventos Temporales</em>.</p>
+      </div>
+    </div>
+
+    <h2>11. Misiones Semanales, Recompensa Diaria y Tienda</h2>
+    <p>Las Misiones Semanales se organizan en <strong>7 pestañas de día</strong> (4 misiones por día, barra semanal con hitos <code>100</code>, <code>300</code>, <code>600</code>, <code>900</code> y <code>1035 pts</code>). La <strong>Recompensa Diaria</strong> por entrar es una racha de 7 días que se reinicia si se falta un día. La Tienda ofrece un regalo diario fusionable. Todo se reinicia a las 00:00 UTC. <strong>Reglas, metas y premios: manual, sección 9.</strong></p>
+    <p>Iconos disponibles para misiones: <code>UI_Mision_Fusionar</code>, <code>UI_Mision_Pedidos</code>, <code>UI_Mision_Reformas</code>, <code>UI_Mision_Telarana</code>, <code>UI_Mision_NivelAlto</code>, <code>UI_SlotAlmacen</code>, <code>UI_Icono_Tienda</code>.</p>
+  </section>
+
+  <!-- 7. MANUAL CAPÍTULO 2+ Y PRODUCCIÓN -->
+  <section id="produccion">
+    <h2>Guía de Producción: Estado de Capítulos 2–4 y Plantilla Modular</h2>
+    <div class="callout">
+      <span class="badge green">Instrucciones para Agentes de IA y Equipo de Desarrollo</span>
+      <p>Con el <strong>Capítulo 1</strong> cerrado y los <strong>15 estados visuales del Capítulo 2</strong> (<code>Estancia_Cap2_0.jpg</code> a <code>Estancia_Cap2_14.jpg</code>) ya generados, la integración del Capítulo 2 (<em>Invernadero de Cristal Lunar</em>, con Lyra Bloom y la <em>Tortuga-Invernadero</em>) y del Capítulo 4 (<em>Mapache-Caldero de Cobre</em> + <em>Altar de Cobre</em> de 5 niveles) sigue este flujo modular:</p>
+      <ol class="checklist">
+        <li><strong>Paso 1 — Arte Evolutivo de la Estancia (14 fases en Cap. 2 ya creadas; Cap. 3 = 15, Cap. 4 = 20 y hasta 28 máx. en posteriores):</strong> Parte de <code>Estancia_Cap2_0.jpg</code> en ruinas y aplica cada fase progresiva (<code>Estancia_Cap2_1.jpg</code> hasta <code>Estancia_Cap2_14.jpg</code>) manteniendo cámara, iluminación y perspectiva idénticas.</li>
+        <li><strong>Paso 2 — Arte de Criatura Asociada (Residente o Santuario 5×5):</strong> En Cap. 2 la <code>Tortuga-Invernadero.png</code> se desbloquea al restaurar la estancia y queda visitable en ella (dando premio diario o por Polvo Lunar al tocarla). En Cap. 4 se integra el Santuario 5×5 del <strong>Mapache-Caldero de Cobre</strong> (Altar de 5 piezas <code>Altar_Cobre_1..5</code> + cadena evolutiva <code>Mascota_Mapache_1..8</code>).</li>
+        <li><strong>Paso 3 — Configuración de Tareas y Diálogos en el Gestor de Capítulos:</strong> Añade las nuevas filas de tareas definiendo: <code>ID_Capitulo</code>, <code>Orden</code>, <code>Nombre_ES/EN</code>, <code>Coste_Monedas</code>, <code>XP_Recompensa</code>, <code>Sprite_Estancia</code>, <code>Personaje_Reaccion</code>, <code>Expresion</code>, <code>Texto_Dialogo</code> con el token <code>{prota}</code> y la <code>Pista_Fractura</code> asociada.</li>
+        <li><strong>Paso 4 — Localización Bilingüe (<code>Assets/Resources/Localizacion/textos.csv</code>):</strong> Registra todas las claves nuevas de diálogos, tareas y nombres de estancia en español (<code>es</code>) e inglés (<code>en</code>).</li>
+        <li><strong>Paso 5 — Normalización, Validación y Build:</strong> Ejecuta en Unity <code>Starfall &gt; Arte y Escena &gt; Normalizar márgenes y compresión de sprites</code>, comprueba <code>Starfall &gt; Datos &gt; Validar Catálogo</code> y compila el APK limpio (con <code>Development Build</code> desactivado).</li>
+      </ol>
+    </div>
+
+    <h2>Mapa Oficial de Santuarios 5×5 por Ala (Referencia Maestra)</h2>
+    <table>
+      <thead><tr><th>Ala</th><th>Santuario 5×5 #1</th><th>Santuario 5×5 #2</th><th>Nota de Diseño</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ala I · Fundadores</strong> (Cap. 1–8)</td><td><strong>Cap. 1:</strong> Leoneluz (<em>Leo Aurora</em>)</td><td><strong>Cap. 4:</strong> Mapache-Caldero de Cobre (<em>Procyon Cuprum</em>)</td><td>El Mapache cuenta con cadena de altar de 5 niveles (<code>Altar_Cobre_1..5</code>) + cadena evolutiva de 8 niveles.</td></tr>
+        <tr><td><strong>Ala II · Jardines</strong> (Cap. 9–16)</td><td><strong>Cap. 9:</strong> Esfinge-Cachorro de Oro y Lapislázuli</td><td><strong>Cap. 13:</strong> Fenrisol / Umbralobo</td><td>Dos santuarios temáticos de reliquias y espejos temporales.</td></tr>
+        <tr><td><strong>Ala III · Saber y Alquimia</strong> (Cap. 17–24)</td><td><strong>Cap. 19:</strong> Lince-Prisma del Octagrama</td><td><strong>Cap. 24:</strong> Zorro-Fénec de Obsidiana y Ámbar</td><td>El Zorro-Fénec cierra el Ala III en Cap. 24 (intercambiado con Titiritero-Lémur de Sombras en Cap. 22).</td></tr>
+        <tr><td><strong>Ala IV · Subsuelo</strong> (Cap. 25–33)</td><td><strong>Cap. 28:</strong> Wyvern de Amatista y Musgo</td><td><strong>Cap. 31:</strong> Dragón-Ajolote de Tinta</td><td>Wyvern ocupa el Cap. 28 (intercambiado con Ciervo-Línea Ley en Cap. 26).</td></tr>
+        <tr><td><strong>Ala V · Secretas Legendarias</strong> (I–VI)</td><td colspan="2"><strong>Dracolobo · Fénix · León de Vidriera · Draco de Papel Estelar · Lechuza Espectral · Quimera-Estrella</strong></td><td><strong>Astrolabio de Resonancia (Tablero Sello 4×4):</strong> desbloqueo por Tríos de Resonancia de mascotas rescatadas y <em>Fragmentos de Memoria Estelar</em> obtenidos en visitas diarias. Draco de Papel Estelar ocupa la Secreta IV y Ballena-Nube pasa a Cap. 3 como residente.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Fórmulas de Economía Global (Capítulos 1 al 33)</h2>
+    <div class="callout">
+      <span class="badge green">Reglas de Escalado y Balanceo Automático</span>
+      <p>Para garantizar una progresión equilibrada sin inflación de monedas hasta el Capítulo 33, el diseño económico aplica cuatro reglas cerradas:</p>
+      <ul class="checklist">
+        <li><strong>Coste por Capítulo (cambiado el 20-12-2026, tras la prueba cerrada: los 3 primeros capítulos se terminaban en 2–3 días):</strong> Cap. 1 = <strong>880</strong> (se queda corto a propósito, para enganchar) · Cap. 2 = <strong>3.780</strong> · Cap. 3 = <strong>6.675</strong> · Cap. 4 = <strong>7.875</strong> (+18%). Desde ahí sube un 5% por capítulo, con un tope de <strong>15.000</strong>. <strong>La energía no cambia:</strong> la duración sale de hacer más pedidos, no de quedarse sin energía.</li>
+        <li><strong>Fórmula de Coste por Tarea (<em>i</em> de <em>N</em>):</strong> <code>Coste_i = RedondearA5(CosteBase_Cap × (0.45 + 1.10 × ((i - 1) / (N - 1))))</code>, asegurando una entrada accesible en la 1.ª tarea y un clímax en la última.</li>
+        <li><strong>Valor de Pedidos y XP:</strong> los pedidos pagan según la energía que cuesta la pieza y los de nivel alto pagan más (tabla en el manual, sección 5). <strong>Pedidos variados según la estancia:</strong> Cap. 1, piezas Nv. 2–5 · Cap. 2, Nv. 2–6 · Cap. 3, Nv. 2–7 · Cap. 4 en adelante, Nv. 3–7. Desde el Cap. 2 algunos piden <strong>2 objetos distintos</strong> y pagan un 10% más que los dos por separado. Como mucho hay 1 pedido difícil (Nv. 6 o más) y 1 de 2 objetos a la vez, para que siempre quede uno fácil. <strong>Solo las reformas dan XP: 10 XP fijos por reforma</strong> (manual, sección 3).</li>
+        <li><strong>Polvo Lunar y Leoneluz:</strong> sin fases. 1 Polvo por toque al Altar, 6 toques y se duerme 4 h; hay que llegar a Leoneluz Nv. 8 (96 toques). Al terminar el Cap. 1 el jugador tiene unos 6 de Polvo y despierta a Leoneluz entre el final del Cap. 3 y la mitad del Cap. 4 (balance completo en el manual, sección 7).</li>
+        <li><strong>Reformas por estancia:</strong> Cap. 1 = 8 · Cap. 2 = 14 · Cap. 3 = 15 (<code>Estancia_Cap3_0..15</code>) · Cap. 4 y 5 = 20 (<code>Estancia_Cap4_0..20</code>) · Cap. 6 = 21 · Cap. 7 a 9 = 22 · Cap. 10 y 11 = 23 · Cap. 12 y 13 = 24 · Cap. 14 = 25 · Cap. 15 = 26 · Cap. 16 = 27 · Cap. 17 = 26 · Cap. 18 = 27 · Cap. 19 a 33 = 28. Costes de cada reforma: manual, sección 2.</li>
+      </ul>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Rango de Capítulos</th><th>Tareas / Cap.</th><th>Coste Total Estancia</th><th>Coste Medio / Tarea</th><th>Piezas Pedidas</th><th>Cargas / espera de generadores</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cap. 1</strong> <em>(Onboarding)</em></td><td>8</td><td>880 Mon.</td><td>110 Mon. (20 → 220)</td><td>Nv. 2 – 5</td><td>Sin cargas ni espera (solo energía)</td></tr>
+        <tr><td><strong>Cap. 2</strong> <em>(Invernadero)</em></td><td>14</td><td>3.780 Mon.</td><td>270 Mon. (120 → 420)</td><td>Nv. 2 – 6</td><td>Sin cargas ni espera (Caldero, Baúl)</td></tr>
+        <tr><td><strong>Cap. 3</strong> <em>(Biblioteca)</em></td><td>15</td><td>6.675 Mon.</td><td>445 Mon. (195 → 690)</td><td>Nv. 2 – 7</td><td>Sin cargas ni espera (+ Astrolabio)</td></tr>
+        <tr><td><strong>Cap. 4 – 8</strong> <em>(Cierre Ala I)</em></td><td>20 – 22</td><td>7.875 – 9.575 Mon.</td><td>395 – 435 Mon.</td><td>Nv. 3 – 7</td><td>Cap. 4: sin cargas ni espera · Cap. 5 – 7: por decidir</td></tr>
+        <tr><td><strong>Cap. 9 – 16</strong> <em>(Ala II · Jardines)</em></td><td>22 – 27</td><td>10.050 – 14.140 Mon.</td><td>455 – 525 Mon.</td><td>Nv. 3 – 7</td><td>Por decidir</td></tr>
+        <tr><td><strong>Cap. 17 – 24</strong> <em>(Ala III · Alquimia)</em></td><td>26 – 28</td><td>14.850 – 15.000 Mon.</td><td>535 – 570 Mon.</td><td>Nv. 3 – 7</td><td>Por decidir</td></tr>
+        <tr><td><strong>Cap. 25 – 33</strong> <em>(Ala IV · Subsuelo)</em></td><td>28 (tope)</td><td>15.000 (tope) Mon.</td><td>535 Mon.</td><td>Nv. 3 – 7</td><td>Por decidir</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Mecánica Especial del Ala V: El Astrolabio de Resonancia (Secretas I–VI)</h2>
+    <div class="callout">
+      <span class="badge purple">Endgame · Vinculación de Criaturas y Escenas del Pasado</span>
+      <p>Las 6 Cámaras Secretas de la Cúpula Astral sustituyen las monedas y pedidos habituales por un sistema de <strong>Expediciones de Vínculo</strong> que conecta toda la colección de criaturas rescatadas en las Alas I–IV:</p>
+      <ul class="checklist">
+        <li><strong>Desbloqueo por Tríos de Resonancia:</strong> Cada cámara exige haber rescatado 3 criaturas afines:
+          <br>• <em>Secreta I (Dracolobo del Eclipse):</em> Leoneluz + Fenrisol / Umbralobo + Pantera de Éter.
+          <br>• <em>Secreta II (Fénix de Luz Estelar):</em> Mapache-Caldero + Pavoreal de Fuego Fatuo + Flamenco-Reloj.
+          <br>• <em>Secreta III (León de Vidriera):</em> Esfinge-Cachorro + Lince-Prisma + Grifo-Heraldo.
+          <br>• <em>Secreta IV (Draco de Papel Estelar):</em> Ballena-Nube + Calamar-Pluma + Plumífero de Tinta.
+          <br>• <em>Secreta V (Lechuza Espectral de Media Luna):</em> Erizo-Rosal + Medusa-Carillón + Topo-Farol.
+          <br>• <em>Secreta VI (Quimera-Estrella de 8 Puntas):</em> los 5 Guardianes Legendarios previos.
+        </li>
+        <li><strong>Tablero de Sello Rúnico (4×4):</strong> Las caricias y visitas diarias a las mascotas residentes en sus estancias restauradas generan <em>Fragmentos de Memoria Estelar</em>, usados cada 4 h para despejar Cristales de Fractura en un tablero de 16 casillas con cadenas de 5 niveles.</li>
+        <li><strong>Recompensa Narrativa y Visual:</strong> Despertar a cada Guardián Legendario desbloquea una escena ilustrada sobre quién rompió el Sello la noche de la Fractura y añade una constelación permanente al cielo nocturno del Mapa de la Academia.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+function tab(id, btn) {
+  document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const cadenas = {
+  'c-limpieza': ['Cadenas/Limpieza', 'limpieza', [
+    'Pluma de Cuervo Estática', 'Abanico de Plumas Plateadas', 'Plumero de Terciopelo Plata', 'Escobilla de Mano Rúnica',
+    'Escoba de Abedul Encantada', 'Escoba Doble de Cerdas Estelares', 'Escoba Turbo Autónoma', 'Gran Escoba Real de Starfall'
+  ]],
+  'c-escritura': ['Cadenas/Escritura', 'escritura', [
+    'Plumilla de Tinta de Oro', 'Tintero de Cristal Tallado', 'Pluma Estilográfica con Runa', 'Sello de Lacre de Cera',
+    'Plancha de Pergamino Antiguo', 'Estuche de Escribano', 'Grimorio de Tapas de Cuero', 'Libro de los Secretos'
+  ]],
+  'c-botanica': ['Cadenas/Botanica', 'botanica', [
+    'Semilla Luminiscente', 'Brote de Dos Hojas', 'Plántula en Maceta de Barro', 'Arbusto de Hojas Plateadas',
+    'Planta con Capullos de Cristal', 'Ramo de Loto Estelar', 'Árbol Bonsái de Ámbar', 'Gran Árbol de los Deseos'
+  ]],
+  'c-alquimia': ['Cadenas/Alquimia', 'alquimia', [
+    'Gota de Rocío Estelar', 'Tubo de Ensayo de Esencia', 'Frasco Redondo de Poción', 'Botella Doble de Alquimista',
+    'Redoma de Cristal Tallado', 'Matraz Burbujeante con Humo', 'Decantador de Aurora Boreal', 'Gran Orbe Elixir de Starfall'
+  ]],
+  'c-optica': ['Cadenas/Optica', 'cristales', [
+    'Prisma Menor', 'Lente Astral', 'Monóculo Rúnico', 'Catalejo de Latón',
+    'Esfera Refractaria', 'Telescopio de Cobre', 'Ocular de Constelación', 'Gran Orbe de Óptica Estelar'
+  ]],
+  'c-joyas': ['Cadenas/Joyas', 'joyeria', [
+    'Engaste de Bronce', 'Anillo de Amatista', 'Broche Estelar', 'Pendientes Arcanos',
+    'Brazalete Rúnico', 'Collar de Zafiro', 'Tiara de los Fundadores', 'Corona Suprema de Starfall'
+  ]],
+  'c-relojes': ['Cadenas/Relojes', 'astronomia', [
+    'Aguja de Latón', 'Brújula de Bolsillo', 'Reloj de Arena Lunar', 'Cronómetro Rúnico',
+    'Esfera Armilar', 'Reloj de Péndulo Arcano', 'Astrolabio Dorado', 'Gran Cronómetro Celestial'
+  ]],
+  'c-sastreria': ['Cadenas/Sastreria', 'sastreria', [
+    'Carrete de Hilo Lunar', 'Dedal Encantado', 'Pañuelo de Terciopelo', 'Guantes de Seda',
+    'Bufanda Estelar', 'Sombrero de Aprendiz', 'Túnica de Custodio', 'Manto Supremo de Starfall'
+  ]],
+  'c-leoneluz': ['Criaturas/Mascota_Leoneluz', 'leoneluz', [
+    'Mechón de Luz Solar', 'Tablilla de Huella Lunar', 'Brújula Estelar Dorada', 'Orbe Prisma de Aurora',
+    'Collar Real del Octagrama', 'Espíritu Cachorro Solar', 'Arco del Santuario Aurora', 'Leoneluz (Leo Aurora)'
+  ]],
+  'c-mapache': ['Criaturas/Mascota_Mapache', 'mapache', [
+    'Bellota de Cobre Estelar', 'Tablilla de Huella Lunar', 'Cola Espiral de Vapor Dorado', 'Mini-Caldero Orejudo de Cobre',
+    'Espíritu Cría de Mapache', 'Mapache en Caldero Burbujeante', 'Coraza Alquímica de Cobre', 'Mapache-Caldero de Cobre'
+  ]]
+};
+
+for (const [elId, [spr, pref, nombres]] of Object.entries(cadenas)) {
+  const cont = document.getElementById(elId);
+  if (!cont) continue;
+  nombres.forEach((nom, i) => {
+    const n = i + 1;
+    cont.innerHTML += `
+      <div class="item-tile">
+        <img src="Assets/Sprites/${spr}_${n}.png" alt="${nom}">
+        <div class="lvl">Nivel ${n}</div>
+        <div>${nom}</div>
+        <div class="id">${pref}_${String(n).padStart(2,'0')}</div>
+      </div>`;
+  });
+}
+
+const alasNombres = [
+  'Ala I · Ala de los Fundadores (Cap. 1–8)',
+  'Ala II · Jardines y Claustros Laterales (Cap. 9–16)',
+  'Ala III · Saber y Alquimia (Cap. 17–24)',
+  'Ala IV · Subsuelo y Cimientos (Cap. 25–33)',
+  'Ala V · Cúpula Astral y Secretas Legendarias (I–VI)'
+];
+
+const estanciasData = [
+  { ala:0, cap:'Cap. 1 · 8 tareas · Completado', nom:'El Vestíbulo de los Ecos', room:'Assets/Sprites/Estancias/Estancia_Cap1_8.jpg', pet:'Leoneluz', sci:'Leo Aurora', img:'Assets/Sprites/Criaturas/Mascota_Leoneluz_8.png', tipo:'especial', desc:'Guardián solar del Vestíbulo; su luz disipa el polvo estático. Santuario especial 5×5 con Altar Lunar y cadena de 8 niveles.' },
+  { ala:0, cap:'Cap. 2 · 14 tareas · Arte Listo', nom:'Invernadero de Cristal Lunar', room:'Assets/Sprites/Estancias/Estancia_Cap2_14.jpg.jpg', pet:'Tortuga-Invernadero', sci:'Testudo Hortus', img:'Assets/Sprites/Criaturas/Tortuga-Invernadero.png', tipo:'residente', desc:'Residente visitable: esparce esporas purificadoras y entrega recompensas diarias al tocarla en su estancia.' },
+  { ala:0, cap:'Cap. 3 · 15 tareas', nom:'Biblioteca de las Sombras', room:'Assets/Sprites/Estancias/Estancia_Cap3_15.jpg', pet:'Ballena-Nube Onírica', sci:'Cetus Somnium', img:'Assets/Sprites/Criaturas/Ballena-Nube Onírica.png', tipo:'residente', desc:'Residente visitable: flota silenciosa sobre la nube de los ventanales custodiando los tomos oníricos. Acaríciala 1 vez al día (2 Polvo Lunar) para un regalo.' },
+  { ala:0, cap:'Cap. 4 · 20 tareas · Arte Criatura Listo', nom:'Torre de Alquimia y Pociones', room:null, pet:'Mapache-Caldero de Cobre', sci:'Procyon Cuprum', img:'Assets/Sprites/Criaturas/Mapache-Caldero de Cobre.png', tipo:'especial', desc:'Santuario especial 5×5 del Ala I: cadena ampliada de restauración de altar (5 nv.) + evolución de 8 niveles del Mapache.' },
+  { ala:0, cap:'Cap. 5 · 20 tareas', nom:'Comedor de las Velas Flotantes', room:null, pet:'Quokka-Diente de León', sci:'Setonix Taraxacum', img:'Assets/Sprites/Criaturas/Quokka-Diente de León.png', tipo:'residente', desc:'Residente visitable: libera semillas luminosas al saltar revelando corrientes invisibles de magia.' },
+  { ala:0, cap:'Cap. 6 · 21 tareas', nom:'Patio de las Criaturas Mágicas', room:null, pet:'Gatito-Brote de Mandrágora', sci:'Bulbofelis', img:'Assets/Sprites/Criaturas/Gatito-Brote de Mandrágora.png', tipo:'residente', desc:'Residente visitable: su bostezo suelta polen somnífero que duerme plagas mágicas.' },
+  { ala:0, cap:'Cap. 7 · 22 tareas', nom:'Dormitorios de los Custodios', room:null, pet:'Oveja-Nube de Algodón y Lavanda', sci:'Ovis Nimbus', img:'Assets/Sprites/Criaturas/Oveja-Nube de Algodón y Lavanda.png', tipo:'residente', desc:'Residente visitable: provee lana mágica para túnicas antichispas y almohadas contra pesadillas.' },
+  { ala:0, cap:'Cap. 8 · 22 tareas', nom:'Enfermería de la Luz Serena', room:null, pet:'Capibara de Bálsamo', sci:'Hydrochoerus Balsamum', img:'Assets/Sprites/Criaturas/Capibara de Bálsamo.png', tipo:'residente', desc:'Residente visitable: lleva hierbas medicinales en el lomo y calma a quien se sienta a su lado.' },
+  { ala:1, cap:'Cap. 9 · 22 tareas', nom:'Sala de Artefactos Arcanos', room:null, pet:'Esfinge-Cachorro de Oro y Lapislázuli', sci:'Sphinx Lapis', img:'Assets/Sprites/Criaturas/Esfinge-Cachorro de Oro y Lapislázuli.png', tipo:'especial', desc:'Santuario especial 5×5 del Ala II: custodia vitrinas y relojes astronómicos descifrando reliquias selladas.' },
+  { ala:1, cap:'Cap. 10 · 23 tareas', nom:'Cripta de los Fundadores', room:null, pet:'Pavoreal de Fuego Fatuo', sci:'Pavo Ignis', img:'Assets/Sprites/Criaturas/Pavoreal de Fuego Fatuo.png', tipo:'residente', desc:'Residente visitable: sus llamas frías azul violeta apaciguan la corrupción y revelan pasadizos.' },
+  { ala:1, cap:'Cap. 11 · 23 tareas', nom:'El Gran Observatorio Estelar', room:null, pet:'Camaleón-Astrolabio', sci:'Chamaeleo Sideris', img:'Assets/Sprites/Criaturas/Camaleón-Astrolabio.png', tipo:'residente', desc:'Residente visitable: señala con su cola armilar las estrellas alteradas por la Fractura.' },
+  { ala:1, cap:'Cap. 12 · 24 tareas', nom:'Taller de Varitas y Runas', room:null, pet:'Pangolín-Piña de Bosque', sci:'Manis Strobilus', img:'Assets/Sprites/Criaturas/Pangolín-Piña de Bosque.png', tipo:'residente', desc:'Residente visitable: aporta gotas de resina de ámbar para sellar núcleos de varitas.' },
+  { ala:1, cap:'Cap. 13 · 24 tareas', nom:'Galería de los Espejos Temporales', room:null, pet:'Fenrisol / Umbralobo', sci:'Fenris Aether', img:'Assets/Sprites/Criaturas/Fenrisol _Umbralobo.png', tipo:'especial', desc:'Santuario especial 5×5 del Ala II: proyecta ilusiones de la Torre antes de la catástrofe frente a los espejos.' },
+  { ala:1, cap:'Cap. 14 · 25 tareas', nom:'Piscinas de Cristal y Niebla', room:null, pet:'Cisne-Nenúfar de Cristal', sci:'Cygnus Nymphaea', img:'Assets/Sprites/Criaturas/Cisne-Nenúfar de Cristal.png', tipo:'residente', desc:'Residente visitable: purifica aguas termales estancadas entre columnas de jade.' },
+  { ala:1, cap:'Cap. 15 · 26 tareas', nom:'Torre del Reloj Celestial', room:null, pet:'Flamenco-Reloj de Arena Solar', sci:'Phoenicopterus Clepsydra', img:'Assets/Sprites/Criaturas/Flamenco-Reloj de Arena Solar.png', tipo:'residente', desc:'Residente visitable: mide el flujo del tiempo mágico y detiene anomalías temporales.' },
+  { ala:1, cap:'Cap. 16 · 27 tareas', nom:'Laberinto de los Setos Lunares', room:null, pet:'Erizo-Rosal', sci:'Erinaceus Rosa', img:'Assets/Sprites/Criaturas/Erizo-Rosal.png', tipo:'residente', desc:'Residente visitable: se hace una bola y parece un rosal; sus rosas se abren señalando el camino correcto.' },
+  { ala:2, cap:'Cap. 17 · 26 tareas', nom:'Archivo Prohibido del Subsuelo', room:null, pet:'Pantera de Éter y Cristal', sci:'Panthera Noxis', img:'Assets/Sprites/Criaturas/Pantera de Éter y Cristal.png', tipo:'residente', desc:'Residente visitable: camina sobre grietas de vacío dejando huellas estelares violetas.' },
+  { ala:2, cap:'Cap. 18 · 27 tareas', nom:'Puente de las Constelaciones', room:null, pet:'Borzoi-Cometa de Cristal', sci:'Canis Cometa', img:'Assets/Sprites/Criaturas/Borzoi-Cometa de Cristal.png', tipo:'residente', desc:'Residente visitable: corre sobre el abismo estrellado tendiendo estelas de luz.' },
+  { ala:2, cap:'Cap. 19 · 28 tareas', nom:'Cámara del Sello de Starfall', room:null, pet:'Lince-Prisma del Octagrama', sci:'Lynx Octagramma', img:'Assets/Sprites/Criaturas/Lince-Prisma del Octagrama.png', tipo:'especial', desc:'Santuario especial 5×5 del Ala III: proyecta 8 haces de luz sobre los pilares de oro para activar el sello.' },
+  { ala:2, cap:'Cap. 20 · 28 tareas', nom:'Puerto de los Dirigibles Estelares', room:null, pet:'Caballito de Mar de Viento', sci:'Hippocampus Ventus', img:'Assets/Sprites/Criaturas/Caballito de Mar de Viento.png', tipo:'residente', desc:'Residente visitable: surca corrientes de aire guiando dirigibles entre la niebla.' },
+  { ala:2, cap:'Cap. 21 · 28 tareas', nom:'Jardines Colgantes de la Aurora', room:null, pet:'Colibrí-Néctar de Cristal', sci:'Trochilus Aurora', img:'Assets/Sprites/Criaturas/Colibrí-Néctar de Cristal.png', tipo:'residente', desc:'Residente visitable: poliniza flores nocturnas para reactivar las cascadas luminosas.' },
+  { ala:2, cap:'Cap. 22 · 28 tareas', nom:'Teatro de las Ilusiones', room:null, pet:'Titiritero-Lémur de Sombras', sci:'Lemur Umbra', img:'Assets/Sprites/Criaturas/Titiritero-Lémur de Sombras.png', tipo:'residente', desc:'Residente visitable: proyecta recuerdos escénicos sobre los telones de la última función.' },
+  { ala:2, cap:'Cap. 23 · 28 tareas', nom:'Conservatorio de las Esferas', room:null, pet:'Medusa-Carillón', sci:'Medusa Harmonia', img:'Assets/Sprites/Criaturas/Medusa-Carillón.png', tipo:'residente', desc:'Residente visitable: flota como una campana de cristal y cada tentáculo da una nota distinta.' },
+  { ala:2, cap:'Cap. 24 · 28 tareas', nom:'Observatorio del Cometa Ámbar', room:null, pet:'Zorro-Fénec de Obsidiana y Ámbar', sci:'Vulpes Sidus', img:'Assets/Sprites/Criaturas/Zorro-Fénec de Obsidiana y Ámbar.png', tipo:'especial', desc:'Santuario especial 5×5 de cierre del Ala III: capta frecuencias cósmicas para recalibrar lentes orbitales.' },
+  { ala:3, cap:'Cap. 25 · 28 tareas', nom:'Taller de Cartografía Celestial', room:null, pet:'Calamar-Pluma Estilográfica', sci:'Sepia Calamus', img:'Assets/Sprites/Criaturas/Calamar-Pluma Estilográfica.png', tipo:'residente', desc:'Residente visitable: escribe con tinta estelar sobre pergaminos vivos reconstruyendo rutas.' },
+  { ala:3, cap:'Cap. 26 · 28 tareas', nom:'Santuario de las Runas Antiguas', room:null, pet:'Ciervo-Línea Ley', sci:'Cervus Astralis', img:'Assets/Sprites/Criaturas/Ciervo-Línea Ley.png', tipo:'residente', desc:'Residente visitable: canaliza las líneas ley entre los monolitos antiguos.' },
+  { ala:3, cap:'Cap. 27 · 28 tareas', nom:'Salón del Gran Consejo Mágico', room:null, pet:'Grifo-Heraldo de Roble y Oro', sci:'Gryphus Concilium', img:'Assets/Sprites/Criaturas/Grifo-Heraldo de Roble y Oro.png', tipo:'residente', desc:'Residente visitable: custodia la mesa estelar y abre secretos en los 8 tronos maestros.' },
+  { ala:3, cap:'Cap. 28 · 28 tareas', nom:'Cámara del Despertar Astral', room:null, pet:'Wyvern de Amatista y Musgo', sci:'Wyvern Flora', img:'Assets/Sprites/Criaturas/Wyvern de Amatista y Musgo.png', tipo:'especial', desc:'Santuario especial 5×5 del Ala IV: purifica energía inestable en la cúpula subterránea.' },
+  { ala:3, cap:'Cap. 29 · 28 tareas', nom:'Scriptorium del Director Blackwood', room:null, pet:'Plumífero de Tinta', sci:'Corvus Atramentum', img:'Assets/Sprites/Criaturas/Plumífero de Tinta.png', tipo:'residente', desc:'Residente visitable: mensajero de Mortimer Blackwood; genera pergaminos y tinta.' },
+  { ala:3, cap:'Cap. 30 · 28 tareas', nom:'Claustro de las Aulas Nocturnas', room:null, pet:'Murciélago-Capucha de Terciopelo', sci:'Vesper Palliolum', img:'Assets/Sprites/Criaturas/Murciélago-Capucha de Terciopelo.png', tipo:'residente', desc:'Residente visitable: duerme en percheros de aulas y patrulla pasillos buscando grietas.' },
+  { ala:3, cap:'Cap. 31 · 28 tareas', nom:'Estanque de los Tinteros Antiguos', room:null, pet:'Dragón-Ajolote de Tinta', sci:'Necturus Arcana', img:'Assets/Sprites/Criaturas/Dragón-Ajolote de Tinta.png', tipo:'especial', desc:'Santuario especial 5×5 del Ala IV: su estela iridiscente revela escritos y fórmulas invisibles.' },
+  { ala:3, cap:'Cap. 32 · 28 tareas', nom:'Mina de los Cristales Durmientes', room:null, pet:'Topo-Farol', sci:'Talpa Lucerna', img:'Assets/Sprites/Criaturas/Topo-Farol.png', tipo:'residente', desc:'Residente visitable: lleva un cristal encendido en la nariz y guía a los demás por los túneles.' },
+  { ala:3, cap:'Cap. 33 · 28 tareas', nom:'Bóveda Celeste de la Cúpula Alta', room:null, pet:'Gálago-Constelación', sci:'Galago Astra', img:'Assets/Sprites/Criaturas/Gálago-Constelación.png', tipo:'residente', desc:'Residente visitable: salta por los techos abovedados dejando estelas de estrellas fugaces.' },
+  { ala:4, cap:'Secreta I · Legendaria', nom:'Cámara del Eclipse Eterno', room:null, pet:'Dracolobo del Eclipse', sci:'Lupus Draco', img:'Assets/Sprites/Criaturas/Dracolobo del Eclipse.png', tipo:'legendaria', desc:'Guardián ancestral lunar (Astrolabio de Resonancia · Tablero Sello 4×4) que rastrea el origen de la Fractura.' },
+  { ala:4, cap:'Secreta II · Legendaria', nom:'Forja de las Constelaciones', room:null, pet:'Fénix de Luz Estelar', sci:'Phoenix Astralis', img:'Assets/Sprites/Criaturas/Fénix de Luz Estelar.png', tipo:'legendaria', desc:'Habita el crisol de oro líquido y fuego azul (Astrolabio de Resonancia · Tablero Sello 4×4); revela cómo comenzó la Fractura.' },
+  { ala:4, cap:'Secreta III · Legendaria', nom:'Nexo de la Primera Estrella', room:null, pet:'León de Vidriera', sci:'Leo Vitrum', img:'Assets/Sprites/Criaturas/Mascota_LeonVidriera.png', tipo:'legendaria', desc:'Guardián legendario del Nexo; filtra la luz del vitral estelar para proyectar los mapas antiguos de la Torre.' },
+  { ala:4, cap:'Secreta IV · Legendaria', nom:'Archivo Celeste de los Escribas', room:null, pet:'Draco de Papel Estelar', sci:'Draco Papyrus', img:'Assets/Sprites/Criaturas/Draco de Papel Estelar.png', tipo:'legendaria', desc:'Guardián legendario de los pergaminos fundacionales; traduce en sus alas de papel la verdad tras el Sello roto.' },
+  { ala:4, cap:'Secreta V · Legendaria', nom:'Cámara del Octavo Fundador', room:null, pet:'Lechuza Espectral de Media Luna', sci:'Strix Lunaria', img:'Assets/Sprites/Criaturas/Lechuza Espectral de Media Luna.png', tipo:'legendaria', desc:'La guardiana olvidada: suya era la pluma del Patio de las Criaturas. Lleva diez años esperando a su fundador (Astrolabio de Resonancia · Tablero Sello 4×4).' },
+  { ala:4, cap:'Secreta VI · Legendaria', nom:'Corona del Universo Starfall', room:null, pet:'Quimera-Estrella de 8 Puntas', sci:'Astrum Corona', img:'Assets/Sprites/Criaturas/Quimera-Estrella de 8 Puntas.png', tipo:'legendaria', desc:'Criatura suprema del altar celestial; sella definitivamente la Fractura.' }
+];
+
+let filtroAlaActual = 'all';
+let filtroMascotaActual = 'all';
+let modoPlanoCelestial = false;
+
+function alternarMapaDual(btn) {
+  modoPlanoCelestial = !modoPlanoCelestial;
+  const img = document.getElementById('img-mapa-dual');
+  const badge = document.getElementById('badge-mapa-dual');
+  const desc = document.getElementById('desc-mapa-dual');
+  if (img) img.src = modoPlanoCelestial ? 'Assets/Sprites/Fondos/Plano_MapaAcademia.png' : 'Assets/Sprites/Fondos/Bg_MapaAcademia.png';
+  if (badge) badge.textContent = modoPlanoCelestial ? 'Plano Celestial — Vista Cenital en Pergamino' : 'Esquema Arquitectónico — Vista Academia (de abajo arriba)';
+  if (desc) {
+    desc.innerHTML = modoPlanoCelestial
+      ? '• <strong>Ala I · Fundadores:</strong> Patio Central del Pergamino (Cap. 1–8)<br>• <strong>Ala II · Jardines:</strong> Claustros Oeste y Este (Cap. 9–16)<br>• <strong>Ala III · Saber y Alquimia:</strong> Galerías Norte (Cap. 17–24)<br>• <strong>Ala IV · Subsuelo:</strong> Bóvedas Perimetrales Sur (Cap. 25–33)<br>• <strong>Ala V · Secretos:</strong> Puntos Cardinales y Rosa Estelar (I–VI)'
+      : '• <strong>Ala IV · Subsuelo y Cimientos</strong> (Y 0.08–0.26): Cap. 25–33 · Tableros: <em>Wyvern de Amatista</em> y <em>Dragón-Ajolote</em><br>• <strong>Ala I · Ala de los Fundadores</strong> (Y 0.28–0.45): Cap. 1–8 · Tableros: <em>Leoneluz</em> y <em>Mapache-Caldero de Cobre</em><br>• <strong>Ala II · Jardines y Claustros Laterales</strong> (Y 0.38–0.55): Cap. 9–16 · Tableros: <em>Esfinge-Cachorro</em> y <em>Fenrisol / Umbralobo</em><br>• <strong>Ala III · Saber y Alquimia</strong> (Y 0.52–0.72): Cap. 17–24 · Tableros: <em>Lince-Prisma</em> y <em>Zorro-Fénec</em><br>• <strong>Ala V · Cúpula Astral y 6 Secretas Legendarias</strong> (Y 0.75–0.95): Secretas I–VI (Astrolabio de Resonancia · Tablero Sello 4×4)';
+  }
+}
+
+function filtrarAlas(val, btn) {
+  filtroAlaActual = val;
+  document.querySelectorAll('#filtros-ala .filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAlas();
+}
+
+function filtrarMascota(val, btn) {
+  filtroMascotaActual = val;
+  document.querySelectorAll('#filtros-mascota .filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAlas();
+}
+
+function renderAlas() {
+  const cont = document.getElementById('contenedor-alas');
+  if (!cont) return;
+  cont.innerHTML = '';
+
+  alasNombres.forEach((tituloAla, alaIdx) => {
+    if (filtroAlaActual !== 'all' && filtroAlaActual !== 'ala' + alaIdx) return;
+    const lista = estanciasData.filter(e => e.ala === alaIdx && (filtroMascotaActual === 'all' || e.tipo === filtroMascotaActual));
+    if (lista.length === 0) return;
+
+    const h = document.createElement('h2');
+    h.className = 'ala-title';
+    h.textContent = tituloAla;
+    cont.appendChild(h);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    lista.forEach(e => {
+      const heroHtml = e.room
+        ? `<img class="room-hero" src="${e.room}" alt="${e.nom}">`
+        : `<div class="room-fog"><strong>Estancia bajo Niebla Mágica</strong><span>Ilustración 2.5D pendiente de desbloqueo</span></div>`;
+      let tipoBadge = '';
+      if (e.tipo === 'especial') {
+        tipoBadge = `<span class="badge purple">✦ Santuario Tablero 5×5 (Polvo Lunar)</span>`;
+      } else if (e.tipo === 'legendaria') {
+        tipoBadge = `<span class="badge cyan">★ Guardián Legendario (Mecánica Especial)</span>`;
+      } else {
+        tipoBadge = `<span class="badge">🐾 Residente Visitable (Premio en Estancia)</span>`;
+      }
+
+      grid.innerHTML += `
+        <div class="card">
+          ${heroHtml}
+          <span class="badge green">${e.cap}</span>
+          <h3>${e.nom}</h3>
+          ${tipoBadge}
+          <div class="pet-row">
+            <img src="${e.img}" alt="" onerror="this.style.visibility='hidden'">
+            <div>
+              <strong>${e.pet}</strong><br>
+              <small style="color:var(--muted)"><em>${e.sci}</em> · ${e.desc}</small>
+            </div>
+          </div>
+        </div>`;
+    });
+    cont.appendChild(grid);
+  });
+}
+
+renderAlas();
+</script>
+</body>
+</html>

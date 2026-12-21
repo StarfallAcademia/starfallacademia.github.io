@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0f0e1c;
+  --color-surface: #19172e;
+  --color-surface-elevated: #221f3d;
+  --color-gold: #e5b85c;
+  --color-purple-royal: #9d7bf2;
+  --color-emerald-cta: #2ea673;
+  --color-cyan-star: #5ce1e6;
+  --color-ink: #eceaf6;
+  --color-ink-muted: #a6a1c2;
+
+  --font-display: "Cinzel Decorative", Georgia, serif;
+  --font-sans: "Quicksand", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0f0e1c;
+    color: #eceaf6;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Sutil trama diagonal para marcos de retratos y capturas pendientes de subir */
+.starfall-placeholder-hatch {
+  background-color: #16142a;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(229, 184, 92, 0.045) 0px,
+    rgba(229, 184, 92, 0.045) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Estrellas sutiles para secciones atmosféricas */
+.starfall-starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 24%, rgba(229, 184, 92, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 78% 18%, rgba(92, 225, 230, 0.35), transparent),
+    radial-gradient(1px 1px at 42% 68%, rgba(157, 123, 242, 0.4), transparent),
+    radial-gradient(1px 1px at 88% 72%, rgba(229, 184, 92, 0.35), transparent),
+    radial-gradient(1.2px 1.2px at 26% 85%, rgba(236, 234, 246, 0.25), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

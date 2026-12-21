@@ -1,0 +1,6 @@
+{
+  "name": "Starfall: Academia de Magia",
+  "description": "Landing page oficial bilingüe (ES/EN) de Starfall: Academia de Magia por TripleK Studio. Un acogedor juego Merge-2 de misterio narrativo para Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
