@@ -166,6 +166,6 @@ export const IMAGES = {
 export const BETA_LINKS = {
   googleGroupUrl: 'https://groups.google.com/g/starfall-magic-academy-testers',
   googlePlayOptInUrl: 'https://play.google.com/apps/testing/com.triplekstudio.starfallmagicacademy',
-  contactEmail: 'triplekkkstudio@gmail.com',
-  privacyPolicyUrl: 'https://triplekkkstudio.github.io/triplekstudio-privacy/',
+  contactEmail: 'starfall.academia@gmail.com',
+  privacyPolicyUrl: 'https://starfallacademia.github.io/triplekstudio-privacy/',
 } as const;
